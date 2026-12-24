@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LAGUNA • Discord</title>
+  <title>LAGUNA SITE • Discord</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -74,120 +74,6 @@
     a.btn:hover, button.btn:hover {
       background: var(--accent-hover);
     }
-    a.btn.secondary, button.btn.secondary {
+    button.btn.secondary {
       background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .box {
-      background: rgba(11, 16, 32, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    input {
-      flex: 1 1 220px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: #0b1020;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-    .status {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: #93c5fd;
-      min-height: 1.1em;
-    }
-    footer {
-      margin-top: 24px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <span class="tag">Discord • LAGUNA</span>
-    <h1>Discord</h1>
-    <p>
-      Intră pe serverul nostru de Discord direct de pe butonul de mai jos sau testează un alt link de invitație.
-    </p>
-    <div class="actions">
-      <a id="discordJoin" class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">
-        Intră pe Discord
-      </a>
-      <a class="btn secondary" href="https://github.com/zenny13980/LAGUNA" target="_blank" rel="noopener noreferrer">
-        Vezi pe GitHub
-      </a>
-    </div>
-
-    <div class="box">
-      <label for="inviteInput">Schimbă temporar linkul de Discord (pentru test / copiere)</label>
-      <div class="row">
-        <input id="inviteInput" type="url" value="https://discord.gg/thS4NR8SW" placeholder="https://discord.gg/..." />
-        <button id="applyBtn" class="btn secondary" type="button">Aplică</button>
-        <button id="copyBtn" class="btn secondary" type="button">Copiază</button>
-      </div>
-      <div id="status" class="status"></div>
-    </div>
-
-    <footer>
-      Creat de zenny13980 • Actualizat în 2026
-    </footer>
-  </main>
-
-  <script>
-    const input = document.getElementById("inviteInput");
-    const joinBtn = document.getElementById("discordJoin");
-    const applyBtn = document.getElementById("applyBtn");
-    const copyBtn = document.getElementById("copyBtn");
-    const status = document.getElementById("status");
-
-    function isValidDiscordInvite(url) {
-      try {
-        const u = new URL(url.trim());
-        return (
-          u.protocol === "https:" &&
-          (u.hostname === "discord.gg" ||
-            u.hostname === "discord.com" ||
-            u.hostname.endsWith(".discord.com"))
-        );
-      } catch {
-        return false;
-      }
-    }
-
-    applyBtn.addEventListener("click", () => {
-      const val = input.value.trim();
-      if (!isValidDiscordInvite(val)) {
-        status.textContent = "Pune un link valid de Discord (ex: https://discord.gg/...).";
-        return;
-      }
-      joinBtn.href = val;
-      status.textContent = "Link actualizat în această filă. Pentru toți vizitatorii, salvează-l în index.html.";
-    });
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(joinBtn.href);
-        status.textContent = "Linkul a fost copiat.";
-      } catch {
-        status.textContent = "Nu am putut copia automat; copiază manual din câmp.";
-      }
-    });
-  </script>
-</body>
-</html>
+      
