@@ -19,19 +19,20 @@
     .mode-btn.active{background:rgba(245,189,56,.16);border-color:#f5bd38;color:#fde68a}
     .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
     .btn{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid #334155;background:#1f2937;color:#fff;font-size:16px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
-    .btn.dc{background:#5865f2;border-color:#93c5fd}.btn.gold{background:#f5bd38;color:#1b1305;border-color:#f5bd38}
+    .btn.gold{background:#f5bd38;color:#1b1305;border-color:#f5bd38}
     .panel{display:none;background:#0f172a;border-color:#475569}.panel.open{display:block}
     .pill{display:inline-block;margin:5px 5px 0 0;padding:7px 12px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;font-size:12px}
     .pill.gold{background:#f5bd38;color:#1b1305}.pill.dark{background:#1e293b;border:1px solid #64748b}.pill.warn{background:#b45309;cursor:pointer}
     .inp{width:100%;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px}
     .msg{font-size:13px;color:#93c5fd;min-height:18px;margin-top:6px}
     .mono{font-family:ui-monospace,Consolas,monospace;color:#fde68a}
-    .socials-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-    .soc-link{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:14px;border:1px solid #334155;background:#0b0d17;color:#f8fafc;text-decoration:none;font-weight:700;font-size:15px}
-    .soc-link.dc{border-color:#7289da}
-    .soc-link.help{border-color:#f5bd38}
-    .soc-link.tt{border-color:#25f4ee}
-    .soc-link.ig{border-color:#f472b6}
+    .capsule-stack{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .cap-btn{display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px;border-radius:14px;border:1px solid #334155;background:#0b0d17;color:#f8fafc;text-decoration:none;font-weight:700;font-size:16px;text-align:left;cursor:pointer}
+    .cap-btn.wel{border-color:#94a3b8}
+    .cap-btn.dc{border-color:#7289da}
+    .cap-btn.tt{border-color:#25f4ee}
+    .cap-btn.ig{border-color:#f472b6}
+    .cap-btn.store{border-color:#f5bd38}
     #site{display:none}
   </style>
 </head>
@@ -77,42 +78,36 @@
       <div id="ipMsg" class="msg"></div>
     </div>
 
-    <button class="btn" type="button" data-p="pWel">Welcome &amp; Info</button>
-    <button class="btn dc" type="button" data-p="pDc">Discord</button>
-    <button class="btn" type="button" data-p="pStore">Store &amp; Ranks</button>
+    <div class="capsule-stack" aria-label="Meniuri LAGUNA SMP">
+      <button class="cap-btn wel" type="button" data-p="pWel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 10v6"/>
+          <circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        Welcome &amp; Info
+      </button>
+      <div id="pWel" class="panel">Survival, CPvP, efecte mace, elytra trails și crate-uri. Respectă regulile și echipa.</div>
 
-    <div id="pWel" class="panel">Survival, CPvP, efecte mace, elytra trails și crate-uri. Respectă regulile și echipa.</div>
-    <div id="pDc" class="panel">
-      <a class="pill" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord Comunitate</a>
-      <a class="pill dark" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Cere ajutor</a>
-    </div>
-    <div id="pStore" class="panel">
-      <div style="font-size:13px;color:#cbd5e1">Rank curent: <b id="curRank" class="mono">Member</b></div>
-      <a class="pill gold" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
-    </div>
-
-    <div class="socials-bar" aria-label="Link-uri rapide">
-      <a class="soc-link dc" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">
+      <button class="cap-btn dc" type="button" data-p="pDc">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M19.7 5.6A16.5 16.5 0 0 0 15.6 4.3l-.2.4a15.3 15.3 0 0 1 3.7 1.9 12.6 12.6 0 0 0-4.4-1.4 12.4 12.4 0 0 0-5.4 0 12.6 12.6 0 0 0-4.4 1.4 15.3 15.3 0 0 1 3.7-1.9l-.2-.4A16.5 16.5 0 0 0 4.3 5.6C1.6 9.6.9 13.5 1.2 17.3a16.8 16.8 0 0 0 5.1 2.6l1.1-1.8a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.4 0l.4.3a10.7 10.7 0 0 1-1.7.8l1.1 1.8a16.8 16.8 0 0 0 5.1-2.6c.4-4.4-.7-8.3-3.4-11.7ZM8.6 15c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
         </svg>
         Discord
-      </a>
-      <a class="soc-link help" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.8-2.2 2.2-2.2 3.7"/>
-          <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
-        </svg>
-        Cere ajutor
-      </a>
-      <a class="soc-link tt" href="https://www.tiktok.com/@zenny._.13?_r=1&amp;_t=ZN-9CVNvVIkUw2" target="_blank" rel="noopener">
+      </button>
+      <div id="pDc" class="panel">
+        <a class="pill" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord Comunitate</a>
+        <a class="pill gold" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Cere ajutor</a>
+      </div>
+
+      <a class="cap-btn tt" href="https://www.tiktok.com/@zenny._.13?_r=1&amp;_t=ZN-9CVNvVIkUw2" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M19.6 6.8a4.8 4.8 0 0 1-3.1-4.5h-3.1v12.4a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9a5.8 5.8 0 1 0 5 5.7V8.9a7.9 7.9 0 0 0 4.6 1.5V7.3c-.5 0-1-.2-1.5-.5Z"/>
         </svg>
         TikTok
       </a>
-      <a class="soc-link ig" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">
+
+      <a class="cap-btn ig" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <circle cx="12" cy="12" r="4"/>
@@ -120,6 +115,18 @@
         </svg>
         Instagram
       </a>
+
+      <button class="cap-btn store" type="button" data-p="pStore">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16l-1.5 11h-13L4 7Z"/>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+        </svg>
+        Store &amp; Ranks
+      </button>
+      <div id="pStore" class="panel">
+        <div style="font-size:13px;color:#cbd5e1">Rank curent: <b id="curRank" class="mono">Member</b></div>
+        <a class="pill gold" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
+      </div>
     </div>
   </div>
 
