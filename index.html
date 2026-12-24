@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="utf-8">
@@ -12,6 +12,7 @@
     .blue{background:#2563eb;border-color:#93c5fd}
     .card{margin-top:14px;padding:16px;border-radius:18px;background:#141318;border:2px solid #3f3f46}
     .panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
+    .panel.open{display:block}
     .step{margin:10px 0;padding:12px;border-radius:14px;background:#191817;border:1px solid #2b2b30}
     .tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2e343b;font-weight:700;margin-bottom:6px}
     .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
@@ -35,30 +36,4 @@
   <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord — Join the community</a>
   <button class="btn blue" type="button" onclick="showBox('pStore')">Store — Meniu magazin</button>
   <button class="btn" type="button" onclick="showBox('pRules')">Reguli</button>
-  <button class="btn" type="button" onclick="showBox('pSupport')">Support</button>
-
-  <div id="pStore" class="panel">
-    <h2 style="margin:0 0 10px">Meniu Store</h2>
-    <p style="margin:4px 0">👑 Rankuri (Willow, Infernal, Immortal) — de la 4.99 EUR</p>
-    <p style="margin:4px 0">🔑 Crate Keys (Laguna, PvP Mace) — de la 4.99 EUR</p>
-    <p style="margin:4px 0">✨ Cosmetice — de la 3.99 EUR</p>
-    <p style="margin:4px 0 14px">💎 Gems / 🪙 Points / 💰 Money — de la 3.99 EUR</p>
-
-    <div style="font-size:12px;letter-spacing:2px;color:#a1a1aa;font-weight:700">LIVRARE</div>
-    <h3 style="margin:4px 0 10px">Cum primești produsul</h3>
-
-    <div class="step">
-      <div class="tag">1</div>
-      <div><b>Alegi produsul</b></div>
-      <div style="color:#a1a1aa;font-size:14px">Deschide produsul dorit și apasă Cumpără.</div>
-    </div>
-    <div class="step">
-      <div class="tag">2</div>
-      <div><b>Confirmi pe Discord</b></div>
-      <div style="color:#a1a1aa;font-size:14px">Scrie-i lui @zeeny._.13 și finalizezi plata.</div>
-    </div>
-    <div class="step">
-      <div class="tag">3</div>
-      <div><b>Primești în joc</b></div>
-      <div style="color:#a1a1aa;font-size:14px">Produsul se livrează direct pe contul tău de Minecraft.</div>
-    </div>
+  <button class="btn"
