@@ -1,136 +1,140 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LAGUNA SITE</title>
   <style>
-    * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      padding: 10px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1e2952, #0b1020 65%);
-      color: #eef2ff;
+      padding: 12px;
+      background-color: #0b1020;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
     }
-    main {
-      width: 100%;
-      max-width: 1040px;
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
-      background: #121a33;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      border-radius: 30px;
-      padding: 26px 16px;
+      background-color: #121a33;
+      border: 2px solid #334155;
+      border-radius: 24px;
+      padding: 22px 16px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2.8rem, 11.5vw, 4.8rem);
-      line-height: 1.02;
-      letter-spacing: -0.02em;
+      margin: 0 0 8px 0;
+      font-size: 42px;
+      line-height: 1.1;
     }
-    .lead {
-      margin: 0 0 24px;
+    .subtitle {
+      margin: 0 0 20px 0;
+      font-size: 18px;
       color: #cbd5e1;
-      font-size: clamp(1.25rem, 4.8vw, 1.6rem);
-      line-height: 1.4;
     }
-
-    .pill-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .btn {
+      display: block;
       width: 100%;
-      min-height: 146px;
-      padding: 22px 22px;
-      border-radius: 999px;
-      background: #35384b;
-      border: 3px solid rgba(255, 255, 255, 0.56);
+      box-sizing: border-box;
       text-decoration: none;
-      color: #fff;
-      cursor: pointer;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      font-size: 28px;
+      font-weight: bold;
       text-align: left;
-      font-family: inherit;
-      margin-bottom: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      border: 3px solid #94a3b8;
     }
-    .pill-btn.rules-btn { background: #232a46; border-color: rgba(165, 180, 252, 0.65); }
-    .pill-btn.support-btn { background: #1d3547; border-color: rgba(125, 211, 252, 0.7); }
-    .pill-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
-    .pill-badge {
-      width: 92px; height: 92px; border-radius: 26px;
-      background: #0e1014; display: grid; place-items: center;
-      font-weight: 900; font-size: 2.7rem; flex-shrink: 0;
-    }
-    .pill-title {
+    .btn span {
       display: block;
-      font-size: clamp(2.2rem, 8.8vw, 3.3rem);
-      font-weight: 900;
-      line-height: 1.02;
+      font-size: 17px;
+      font-weight: normal;
+      color: #e2e8f0;
+      margin-top: 4px;
     }
-    .pill-sub {
-      display: block;
-      margin-top: 6px;
-      font-size: clamp(1.25rem, 4.8vw, 1.8rem);
-      color: rgba(255,255,255,0.9);
-      line-height: 1.15;
-    }
-    .pill-arrow {
-      width: 78px; height: 78px; border-radius: 50%;
-      background: rgba(255,255,255,0.2); display: grid; place-items: center;
-      font-size: 3.3rem; line-height: 1; flex-shrink: 0;
-    }
+    .btn-discord { background-color: #35384b; }
+    .btn-rules   { background-color: #232a46; }
+    .btn-support { background-color: #1d3547; }
 
-    .welcome-card {
-      margin-top: 14px;
-      padding: 32px 22px;
-      border-radius: 28px;
-      background: rgba(20, 19, 24, 0.96);
-      border: 2.5px solid rgba(255, 255, 255, 0.16);
+    .card {
+      background-color: #141318;
+      border: 2px solid #3f3f46;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-top: 18px;
     }
-    .welcome-kicker {
-      margin: 0 0 12px;
-      font-size: clamp(1.05rem, 4vw, 1.3rem);
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: #cbd5e1;
+    .kicker {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: #a1a1aa;
     }
-    .welcome-brand {
-      margin: 0 0 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: clamp(2.2rem, 9.2vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: 0.08em;
+    .brand {
+      margin: 0 0 14px 0;
+      font-size: 38px;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
       color: #e4e4e7;
     }
-    .welcome-text {
+    .desc {
       margin: 0;
-      font-size: clamp(1.3rem, 5vw, 1.7rem);
-      line-height: 1.62;
+      font-size: 19px;
+      line-height: 1.55;
       color: #f4f4f5;
     }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(5, 8, 18, 0.88);
-      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999;
+    .panel {
+      display: none;
+      background-color: #0f172a;
+      border: 2px solid #60a5fa;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
-      background: #141b34; border: 2.5px solid rgba(255,255,255,0.25);
-      border-radius: 28px; padding: 26px 20px;
+    .panel h2 {
+      margin: 0 0 12px 0;
+      font-size: 26px;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .modal-head h2 { margin: 0; font-size: clamp(1.9rem, 7vw, 2.5rem); }
+    .panel p, .panel li {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .panel ul {
+      padding-left: 20px;
+      margin: 0 0 14px 0;
+    }
+    .link-box {
+      display: block;
+      padding: 14px;
+      background-color: #020617;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      color: #7dd3fc;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 17px;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .small-btn {
+      display: inline-block;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 0;
+      background-color: #5865f2;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
     .close-btn {
-      width: 56px; height: 56px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
-      color: #fff; font-size: 2rem; cursor: pointer;
+      background-color: #334155;
     }
-    .rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .rules-list li {
-      background: rgba(11,16,32,0.78); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 18px; padding: 18px; font-size: 1.18rem; line-height: 1.5;
-    }
-    .rules-list strong { font-size: 1.3rem
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>LAGUNA SITE</h1>
+    <p class
