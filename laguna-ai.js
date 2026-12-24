@@ -1,10 +1,9 @@
 (function () {
   var STORE_KEY = "laguna_hub_persistent_v3";
   var COOKIE_KEY = "laguna_hub_user";
-  var CHAT_KEY = "laguna_ai_history_v1";
+  var CHAT_KEY = "laguna_ai_history_v3";
 
-  // Pune aici URL-ul tău de Worker/API când vrei AI real pe întrebări din viața reală.
-  // Ex: "https://laguna-ai-worker.subdomeniul-tau.workers.dev/chat"
+  // Pune aici URL-ul tău de Cloudflare Worker (ex: "https://laguna-ai.contul-tau.workers.dev")
   var AI_ENDPOINT = "";
 
   var SITE_DATA = {
@@ -66,71 +65,30 @@
 
   function saveHistory(arr) {
     try {
-      localStorage.setItem(CHAT_KEY, JSON.stringify(arr.slice(-40)));
+      localStorage.setItem(CHAT_KEY, JSON.stringify(arr.slice(-50)));
     } catch (e) {}
   }
 
-  function matchServerTopic(query) {
-    var q = String(query || "").trim();
-    var s = q.toLowerCase();
+  function matchServerCommand(query) {
+    var s = String(query || "").trim().toLowerCase();
     var sess = getSession();
     var ip = getLiveIp();
 
-    if (!q) return "IP server: " + ip;
-    if (s === "ip" || s.indexOf("ip server") !== -1 || s.indexOf("ce ip") !== -1) {
-      return "IP server: " + ip + " (poți copia și de la cardul de sus).";
-    }
-    if (s === "cont" || s.indexOf("contul meu") !== -1 || s.indexOf("cine sunt") !== -1) {
-      return "Ești conectat ca " + esc(sess.user) + " (rank: " + esc(sess.rank) + ").";
-    }
-    if (s === "rank" || s.indexOf("rank-ul") !== -1 || s.indexOf("ce rank") !== -1) {
-      return 'Rank-ul tău actual este ' + esc(sess.rank) + '. Vezi pachetele în <a class="pill gold" href="' + SITE_DATA.store + '" target="_blank" rel="noopener">Store</a>.';
-    }
-    if (s === "info" || s.indexOf("welcome") !== -1 || s.indexOf("laguna smp") !== -1) {
-      return SITE_DATA.welcome;
-    }
-    if (s === "store" || s.indexOf("shop") !== -1 || s.indexOf("donez") !== -1) {
-      return 'Store & Ranks: <a class="pill gold" href="' + SITE_DATA.store + '" target="_blank" rel="noopener">Deschide Store</a>';
-    }
-    if (s === "discord") {
-      return 'Discord Comunitate: <a class="pill" href="' + SITE_DATA.discord + '" target="_blank" rel="noopener">Intră pe Discord</a>';
-    }
-    if (s === "ajutor" || s.indexOf("ticket") !== -1 || s.indexOf("cere ajutor") !== -1) {
-      return 'Suport: <a class="pill gold" href="' + SITE_DATA.help + '" target="_blank" rel="noopener">Cere ajutor</a>';
-    }
-    if (s.indexOf("tiktok") !== -1 || s === "tk") {
-      return 'TikTok: <a class="pill dark" href="' + SITE_DATA.tiktok + '" target="_blank" rel="noopener">@zenny._.13</a>';
-    }
-    if (s.indexOf("instagram") !== -1 || s === "ig" || s.indexOf("insta") !== -1) {
-      return 'Instagram: <a class="pill" href="' + SITE_DATA.instagram + '" target="_blank" rel="noopener">@zenny._.133</a>';
-    }
+    if (s === "ip") return "IP server: <b>" + esc(ip) + "</b>";
+    if (s === "info" || s === "welcome") return SITE_DATA.welcome;
+    if (s === "cont") return "Cont: <b>" + esc(sess.user) + "</b> • Rank: <b>" + esc(sess.rank) + "</b>";
+    if (s === "rank") return 'Rank: <b>' + esc(sess.rank) + '</b> • <a class="pill gold" href="' + SITE_DATA.store + '" target="_blank" rel="noopener">Store</a>';
+    if (s === "store") return '<a class="pill gold" href="' + SITE_DATA.store + '" target="_blank" rel="noopener">Deschide Store</a>';
+    if (s === "discord") return '<a class="pill" href="' + SITE_DATA.discord + '" target="_blank" rel="noopener">Discord Comunitate</a>';
+    if (s === "ajutor") return '<a class="pill gold" href="' + SITE_DATA.help + '" target="_blank" rel="noopener">Cere ajutor</a>';
+    if (s === "tiktok" || s === "tk") return '<a class="pill dark" href="' + SITE_DATA.tiktok + '" target="_blank" rel="noopener">@zenny._.13</a>';
+    if (s === "instagram" || s === "ig") return '<a class="pill" href="' + SITE_DATA.instagram + '" target="_blank" rel="noopener">@zenny._.133</a>';
     return null;
   }
 
-  function tryLocalMath(query) {
-    var clean = String(query || "").trim().replace(/,/g, ".");
-    if (!/^[0-9+\-*/().\s]+$/.test(clean) || !/[0-9]/.test(clean)) return null;
-    try {
-      var val = Function('"use strict"; return (' + clean + ");")();
-      if (typeof val === "number" && isFinite(val)) {
-        return "Rezultat: <b>" + esc(String(val)) + "</b>";
-      }
-    } catch (e) {}
-    return null;
-  }
-
-  function askGeneralAI(query, sess, cb) {
-    var mathAns = tryLocalMath(query);
-    if (mathAns) {
-      cb(mathAns);
-      return;
-    }
-
+  function askAI(query, sess, cb) {
     if (!AI_ENDPOINT) {
-      cb(
-        "Pentru întrebări din viața reală nu este încă conectat un endpoint AI (<code>AI_ENDPOINT</code> este gol în <code>laguna-ai.js</code>). " +
-        "Poți lega un Cloudflare Worker care apelează un model LLM, iar întrebările de server rămân locale."
-      );
+      cb("Setează URL-ul Worker-ului în <code>AI_ENDPOINT</code> (din <code>laguna-ai.js</code>) ca să răspundă la orice întrebare din viața reală.");
       return;
     }
 
@@ -139,6 +97,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: query,
+        history: loadHistory().slice(-8),
         context: {
           server: "LAGUNA SMP",
           ip: getLiveIp(),
@@ -156,21 +115,17 @@
         cb(esc(String(reply)).replace(/\n/g, "<br>"));
       })
       .catch(function () {
-        cb("Nu am putut contacta serviciul AI acum. Încearcă din nou mai târziu.");
+        cb("Nu am putut contacta AI-ul acum.");
       });
   }
 
-  function renderPanel(focusTopic, isBusy) {
+  function renderPanel(headerHtml, isBusy) {
     var panel = document.getElementById("pAi");
     if (!panel) return;
 
     var sess = getSession();
     var ip = getLiveIp();
     var history = loadHistory();
-
-    var headerText = focusTopic
-      ? (matchServerTopic(focusTopic) || ("IP server: " + ip + " • Cont: " + esc(sess.user) + " (" + esc(sess.rank) + ")"))
-      : ("IP server: " + ip + " • Cont: " + esc(sess.user) + " (" + esc(sess.rank) + ")");
 
     var msgsHtml = history.map(function (m) {
       var isUser = m.role === "user";
@@ -185,7 +140,9 @@
     }).join("");
 
     panel.innerHTML =
-      '<div style="font-size:13px;color:#e2e8f0;margin-bottom:8px">' + headerText + "</div>" +
+      '<div style="font-size:13px;color:#e2e8f0;margin-bottom:8px">' +
+        (headerHtml || ("IP server: " + esc(ip) + " • Cont: " + esc(sess.user) + " (" + esc(sess.rank) + ")")) +
+      "</div>" +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' +
         '<button type="button" class="pill dark" data-ai="ip" style="cursor:pointer">IP</button>' +
         '<button type="button" class="pill dark" data-ai="info" style="cursor:pointer">Info</button>' +
@@ -194,17 +151,18 @@
         '<button type="button" class="pill dark" data-ai="discord" style="cursor:pointer">Discord</button>' +
         '<button type="button" class="pill dark" data-ai="ajutor" style="cursor:pointer">Ajutor</button>' +
       "</div>" +
-      '<div id="lagunaAiLog" style="max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;font-size:13px">' +
+      '<div id="lagunaAiLog" style="max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;font-size:13px">' +
         msgsHtml +
       "</div>" +
       '<div style="display:flex;gap:8px">' +
-        '<input id="lagunaAiInput" class="inp" style="margin:0;flex:1" placeholder="Pune orice întrebare (server sau viața reală)..." ' + (isBusy ? "disabled" : "") + ">" +
+        '<input id="lagunaAiInput" class="inp" style="margin:0;flex:1" placeholder="Pune orice întrebare..." ' + (isBusy ? "disabled" : "") + ">" +
         '<button id="lagunaAiSend" class="pill gold" type="button" style="margin:0;padding:10px 14px;cursor:pointer" ' + (isBusy ? "disabled" : "") + '>' + (isBusy ? "..." : "Trimite") + "</button>" +
       "</div>";
 
     panel.querySelectorAll("[data-ai]").forEach(function (btn) {
       btn.onclick = function () {
-        renderPanel(btn.getAttribute("data-ai"), false);
+        var topic = btn.getAttribute("data-ai");
+        renderPanel(matchServerCommand(topic), false);
       };
     });
 
@@ -222,11 +180,11 @@
       var next = loadHistory();
       next.push({ role: "user", who: curSess.user, text: q });
 
-      var localServerAns = matchServerTopic(q);
-      if (localServerAns) {
-        next.push({ role: "ai", text: localServerAns });
+      var cmdAns = matchServerCommand(q);
+      if (cmdAns) {
+        next.push({ role: "ai", text: cmdAns });
         saveHistory(next);
-        renderPanel("", false);
+        renderPanel(cmdAns, false);
         return;
       }
 
@@ -235,13 +193,10 @@
       saveHistory(next);
       renderPanel("", true);
 
-      askGeneralAI(q, curSess, function (replyHtml) {
+      askAI(q, curSess, function (replyHtml) {
         var updated = loadHistory();
-        if (updated[pendingIdx]) {
-          updated[pendingIdx].text = replyHtml;
-        } else {
-          updated.push({ role: "ai", text: replyHtml });
-        }
+        if (updated[pendingIdx]) updated[pendingIdx].text = replyHtml;
+        else updated.push({ role: "ai", text: replyHtml });
         saveHistory(updated);
         renderPanel("", false);
       });
@@ -275,6 +230,10 @@
   window.LagunaAI = {
     setEndpoint: function (url) {
       AI_ENDPOINT = String(url || "").trim();
+    },
+    clearHistory: function () {
+      saveHistory([]);
+      renderPanel("", false);
     },
     session: getSession
   };
