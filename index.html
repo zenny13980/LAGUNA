@@ -79,7 +79,7 @@
     </div>
 
     <div class="card">
-      <div style="font-size:12px;color:#94a3b8">RANKS PE SITE (SETATE DIN ADMIN PANEL)</div>
+      <div style="font-size:12px;color:#94a3b8">RANKS PE SITE</div>
       <div id="siteRanks" class="rbar"></div>
       <div id="rMsg" class="msg"></div>
     </div>
@@ -111,9 +111,20 @@
         try{
           if(location.hash.indexOf("#ranks=")===0){
             var p=JSON.parse(decodeURIComponent(location.hash.slice(7)));
-            if(p&&typeof p==="object"){S.ranks=p;save();}
+            if(p&&typeof p==="object"){S.ranks=Object.assign({},S.ranks,p);save();}
           }
         }catch(e){}
+      }
+      function fetchRanksJson(){
+        fetch("./ranks.json",{cache:"no-store"}).then(function(r){
+          return r.ok?r.json():null;
+        }).then(function(map){
+          if(map&&typeof map==="object"){
+            S.ranks=Object.assign({},map,S.ranks);
+            save();
+            render();
+          }
+        }).catch(function(){});
       }
       function hashPass(str){
         var h=2166136261;
@@ -149,7 +160,7 @@
         $("siteRanks").innerHTML=RANKS.map(function(r){
           return '<span class="pill '+(rk===r?"gold":"dark")+'">'+r+'</span>';
         }).join("");
-        $("rMsg").textContent="Rank-ul tău este controlat din Admin Panel.";
+        $("rMsg").textContent="Rank citit din ranks.json / sincronizare.";
       }
       $("tabLogin").onclick=function(){setMode("login");};
       $("tabRegister").onclick=function(){setMode("register");};
@@ -170,9 +181,7 @@
           $("aMsg").textContent="Parolă greșită pentru acest nickname.";
           return;
         }
-        if(!acc){
-          S.users[key]={nick:u,passHash:hashPass(p)};
-        }
+        if(!acc)S.users[key]={nick:u,passHash:hashPass(p)};
         S.user=u;save();render();
       };
       $("guestBtn").onclick=function(){S.user="Vizitator";save();render();};
@@ -189,6 +198,7 @@
         };
       });
       render();
+      fetchRanksJson();
     })();
   </script>
 </body>
