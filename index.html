@@ -160,6 +160,49 @@ window.__authMode = "login";
 window.__users = {};
 window.__currentUser = "";
 
+function readStorage() {
+  var data = { users: {}, session: "" };
+  try {
+    var rawLsU = localStorage.getItem("laguna_u");
+    if (rawLsU) data.users = JSON.parse(rawLsU) || {};
+  } catch (e) {}
+  try {
+    var rawLsS = localStorage.getItem("laguna_s");
+    if (rawLsS) data.session = rawLsS;
+  } catch (e) {}
+  try {
+    var rawSsS = sessionStorage.getItem("laguna_s");
+    if (!data.session && rawSsS) data.session = rawSsS;
+  } catch (e) {}
+  try {
+    if (window.name && window.name.indexOf("LAGUNA_PERSIST:") === 0) {
+      var parsed = JSON.parse(window.name.slice(15));
+      if (parsed && typeof parsed === "object") {
+        if (parsed.users && typeof parsed.users === "object") {
+          for (var k in parsed.users) data.users[k] = parsed.users[k];
+        }
+        if (!data.session && parsed.session) data.session = parsed.session;
+      }
+    }
+  } catch (e) {}
+  return data;
+}
+
+function writeStorage(users, session) {
+  try { localStorage.setItem("laguna_u", JSON.stringify(users)); } catch (e) {}
+  try {
+    if (session) localStorage.setItem("laguna_s", session);
+    else localStorage.removeItem("laguna_s");
+  } catch (e) {}
+  try {
+    if (session) sessionStorage.setItem("laguna_s", session);
+    else sessionStorage.removeItem("laguna_s");
+  } catch (e) {}
+  try {
+    window.name = "LAGUNA_PERSIST:" + JSON.stringify({ users: users, session: session || "" });
+  } catch (e) {}
+}
+
 function renderAuthState() {
   var auth = document.getElementById("authScreen");
   var site = document.getElementById("siteScreen");
@@ -203,6 +246,7 @@ function doLoginOrReg() {
 
   window.__users[key] = pass;
   window.__currentUser = raw;
+  writeStorage(window.__users, window.__currentUser);
   document.getElementById("accPass").value = "";
   msg.textContent = "";
   renderAuthState();
@@ -210,8 +254,9 @@ function doLoginOrReg() {
 
 function doSignOut() {
   window.__currentUser = "";
+  writeStorage(window.__users, "");
   document.getElementById("accPass").value = "";
-  document.getElementById("accMsg").textContent = "Deconectat.";
+  document.getElementById("accMsg").textContent = "Ai ieșit din cont.";
   renderAuthState();
 }
 
@@ -265,7 +310,12 @@ function makeStaff() {
   copyText(txt, "staffInfo");
 }
 
-renderAuthState();
+(function initSession() {
+  var saved = readStorage();
+  window.__users = saved.users || {};
+  window.__currentUser = saved.session || "";
+  renderAuthState();
+})();
 </script>
 </body>
 </html>
