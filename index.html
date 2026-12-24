@@ -19,6 +19,10 @@
     .exit-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;border:1px solid #7c4444;background:#2d1515;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
     .btn{display:block;width:100%;margin:10px 0;padding:16px 18px;border-radius:18px;border:2px solid #64748b;background:#273046;color:#fff;font-size:20px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
     .blue{background:#2563eb;border-color:#93c5fd}
+    .ip-card{margin:12px 0 14px;padding:14px 16px;border-radius:18px;background:#161b2e;border:2px solid #475569}
+    .ip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+    .ip-code{font-size:17px;font-weight:800;color:#93c5fd;font-family:monospace}
+    .ip-msg{margin-top:8px;font-size:13px;font-weight:700;color:#fca5a5;min-height:18px}
     .card{margin-top:14px;padding:16px;border-radius:18px;background:#141318;border:2px solid #3f3f46}
     .panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
     .panel.open{display:block}
@@ -83,7 +87,16 @@
     </div>
 
     <h1 style="margin:0 0 6px;font-size:32px">LAGUNA SITE</h1>
-    <p style="margin:0 0 14px;color:#cbd5e1">Alege o opțiune:</p>
+    <p style="margin:0 0 10px;color:#cbd5e1">Alege o opțiune:</p>
+
+    <div class="ip-card">
+      <div style="font-size:12px;letter-spacing:1.5px;color:#94a3b8;font-weight:700">IP SERVER</div>
+      <div class="ip-row">
+        <span class="ip-code">play.laguna-smp.ro</span>
+        <button class="linkbtn" style="margin:0" type="button" onclick="copyServerIp()">Copiază IP</button>
+      </div>
+      <div id="ipMsg" class="ip-msg"></div>
+    </div>
 
     <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord — Join the community</a>
     <button id="btnStore" class="btn blue" type="button" onclick="showPanel('pStore')">Store — Meniu magazin</button>
@@ -210,6 +223,11 @@ function showPanel(id) {
     if (panels[i] === id) el.classList.toggle("open");
     else el.classList.remove("open");
   }
+}
+
+function copyServerIp() {
+  var el = document.getElementById("ipMsg");
+  if (el) el.textContent = "Nu e gata server încă.";
 }
 
 function copyText(txt, targetId) {
