@@ -49,8 +49,8 @@
     <p style="margin:0 0 14px;color:#cbd5e1;font-size:14px">Register sau Login (demo local pe dispozitiv).</p>
 
     <div class="tabs">
-      <button id="tLogin" class="tab active" type="button">Login</button>
-      <button id="tReg" class="tab" type="button">Register</button>
+      <button id="tLogin" class="tab active" type="button" onclick="lagunaSetMode('login')">Login</button>
+      <button id="tReg" class="tab" type="button" onclick="lagunaSetMode('reg')">Register</button>
     </div>
 
     <div id="regHow" class="how-box" style="display:none">
@@ -60,15 +60,13 @@
       <p class="how-sub">Cu nume și parolă. Durează un minut.</p>
     </div>
 
-    <form id="authForm">
-      <label class="lbl" for="accUser">Nickname / User</label>
-      <input id="accUser" class="inp" type="text" placeholder="Ex: ITZDAVID">
+    <label class="lbl" for="accUser">Nickname / User</label>
+    <input id="accUser" class="inp" type="text" placeholder="Ex: ITZDAVID">
 
-      <label class="lbl" for="accPass">Parolă (min. 4 caractere)</label>
-      <input id="accPass" class="inp" type="password" placeholder="••••">
+    <label class="lbl" for="accPass">Parolă (min. 4 caractere)</label>
+    <input id="accPass" class="inp" type="password" placeholder="••••">
 
-      <button id="accBtn" class="btn blue" style="text-align:center;font-size:17px" type="submit">Intră în cont</button>
-    </form>
+    <button id="accBtn" class="btn blue" style="text-align:center;font-size:17px" type="button" onclick="lagunaAuth()">Intră în cont</button>
     <div id="accMsg" class="msg"></div>
   </div>
 
@@ -81,7 +79,7 @@
       <div class="user-area">
         <span id="topNick" class="nick"></span>
         <span class="role-badge">Jucător</span>
-        <button id="logoutBtn" class="exit-btn" type="button" aria-label="Ieși">
+        <button id="logoutBtn" class="exit-btn" type="button" onclick="lagunaLogout()" aria-label="Ieși">
           <span aria-hidden="true">⇥</span>
           <span>Ieși</span>
         </button>
@@ -92,113 +90,11 @@
     <p style="margin:0 0 14px;color:#cbd5e1">Alege o opțiune:</p>
 
     <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord — Join the community</a>
-    <button id="btnStore" class="btn blue" type="button">Store — Meniu magazin</button>
-    <button id="btnRules" class="btn" type="button">Reguli</button>
-    <button id="btnSupport" class="btn" type="button">Support</button>
+    <button id="btnStore" class="btn blue" type="button" onclick="lagunaPanel('pStore')">Store — Meniu magazin</button>
+    <button id="btnRules" class="btn" type="button" onclick="lagunaPanel('pRules')">Reguli</button>
+    <button id="btnSupport" class="btn" type="button" onclick="lagunaPanel('pSupport')">Support</button>
 
     <div id="pStore" class="panel">
       <h2 style="margin:0 0 10px">Meniu Store</h2>
       <p style="margin:4px 0">👑 Rankuri (Willow, Infernal, Immortal) — de la 4.99 EUR</p>
-      <p style="margin:4px 0">🔑 Crate Keys (Laguna, PvP Mace) — de la 4.99 EUR</p>
-      <p style="margin:4px 0">✨ Cosmetice — de la 3.99 EUR</p>
-      <p style="margin:4px 0 14px">💎 Gems / 🪙 Points / 💰 Money — de la 3.99 EUR</p>
-
-      <div style="font-size:12px;letter-spacing:2px;color:#a1a1aa;font-weight:700">LIVRARE</div>
-      <h3 style="margin:4px 0 10px">Cum primești produsul</h3>
-
-      <div class="step"><div class="tag">1</div><div><b>Alegi produsul</b></div><div style="color:#a1a1aa;font-size:14px">Deschide produsul dorit și apasă Cumpără.</div></div>
-      <div class="step"><div class="tag">2</div><div><b>Confirmi pe Discord</b></div><div style="color:#a1a1aa;font-size:14px">Scrie-i lui @zeeny._.13 și finalizezi plata.</div></div>
-      <div class="step"><div class="tag">3</div><div><b>Primești în joc</b></div><div style="color:#a1a1aa;font-size:14px">Produsul se livrează direct pe contul tău de Minecraft.</div></div>
-
-      <a class="linkbtn" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
-      <button id="copyStoreContact" class="linkbtn darkbtn" type="button">Copiază zeeny._.13</button>
-      <a class="linkbtn darkbtn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Ticket Support</a>
-      <div id="copyInfo" style="margin-top:8px;color:#93c5fd;font-size:13px"></div>
-    </div>
-
-    <div id="pRules" class="panel">
-      <h2 style="margin:0 0 8px">Reguli LAGUNA</h2>
-      <p style="margin:0;color:#cbd5e1;line-height:1.5">Fără hack-uri, auto-clicker sau exploit-uri. Respectă staff-ul și jucătorii. Fără scam la trade-uri.</p>
-    </div>
-
-    <div id="pSupport" class="panel">
-      <h2 style="margin:0 0 8px">Support</h2>
-      <p style="margin:0;color:#cbd5e1;line-height:1.5">Ticket: <a style="color:#7dd3fc" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">discord.gg/3ctxtcHE4</a> · Plăți: <b>zeeny._.13</b></p>
-    </div>
-
-    <div id="pStaff" class="panel">
-      <h2 style="margin:0 0 6px">Aplicație Staff LAGUNA (Mod privat)</h2>
-      <p style="margin:0 0 10px;color:#cbd5e1;font-size:14px;line-height:1.45">Deschis prin <code>#staff</code>. Nu se oferă grad pe încredere fără probă.</p>
-      <label class="lbl" for="stNick">1. Nickname Minecraft &amp; Vârstă</label>
-      <input id="stNick" class="inp" type="text" placeholder="Ex: AlexMC / 16 ani">
-      <label class="lbl" for="stDc">2. Tag Discord &amp; Ore disponibile / zi</label>
-      <input id="stDc" class="inp" type="text" placeholder="Ex: alex_dc / 2-3 ore">
-      <label class="lbl" for="stExp">3. Ai mai fost staff? Ce comenzi de moderare cunoști?</label>
-      <textarea id="stExp" class="txt" placeholder="Experiență anterioară, mute, kick, ban, inspect..."></textarea>
-      <label class="lbl" for="stFriend">4. Un prieten îți cere să treci cu vederea un hack. Ce faci?</label>
-      <textarea id="stFriend" class="txt" placeholder="Explică pas cu pas..."></textarea>
-      <label class="lbl" for="stChat">5. Ceartă pe chat: unul înjură, celălalt face spam. Cum intervii?</label>
-      <textarea id="stChat" class="txt" placeholder="Ordinea sancțiunilor și calmarea chat-ului..."></textarea>
-      <label class="lbl" for="stTicket">6. Cineva deschide ticket că n-a primit un rank cumpărat. Cum îl ajuți?</label>
-      <textarea id="stTicket" class="txt" placeholder="Ce verifici și cui predai cazul (zeeny._.13 / support)..."></textarea>
-      <button id="buildStaffBtn" class="linkbtn" type="button">Generează &amp; Copiază aplicația</button>
-      <a class="linkbtn darkbtn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Trimite în Ticket</a>
-      <button id="copyStaffContact" class="linkbtn darkbtn" type="button">Copiază zeeny._.13</button>
-      <pre id="staffOut"></pre>
-      <div id="staffInfo" style="margin-top:8px;color:#93c5fd;font-size:13px"></div>
-    </div>
-
-    <div class="card">
-      <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
-      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
-      <p style="margin:0;color:#e4e4e7;line-height:1.5">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var mode = "login";
-      var mem = { users: {}, session: "" };
-
-      function safeParse(str) {
-        try { return JSON.parse(str); } catch (e) { return null; }
-      }
-
-      function loadState() {
-        try {
-          var lsUsers = localStorage.getItem("laguna_u");
-          var lsSess = localStorage.getItem("laguna_s");
-          var uObj = lsUsers ? safeParse(lsUsers) : null;
-          if (uObj && typeof uObj === "object") mem.users = uObj;
-          if (typeof lsSess === "string" && lsSess) mem.session = lsSess;
-        } catch (e) {}
-
-        try {
-          if (window.name && window.name.indexOf("LAGUNA:") === 0) {
-            var parsed = safeParse(window.name.slice(7));
-            if (parsed && typeof parsed === "object") {
-              if (parsed.users && typeof parsed.users === "object") mem.users = parsed.users;
-              if (typeof parsed.session === "string") mem.session = parsed.session;
-            }
-          }
-        } catch (e) {}
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem("laguna_u", JSON.stringify(mem.users));
-          if (mem.session) localStorage.setItem("laguna_s", mem.session);
-          else localStorage.removeItem("laguna_s");
-        } catch (e) {}
-        try {
-          window.name = "LAGUNA:" + JSON.stringify(mem);
-        } catch (e) {}
-      }
-
-      function setMode(m) {
-        mode = m === "reg" ? "reg" : "login";
-        document.getElementById("tLogin").className = "tab" + (mode === "login" ? " active" : "");
-        document.getElementById("tReg").className = "tab" + (mode === "reg" ? " active" : "");
-        document.getElementById("regHow").style.display = mode === "reg" ? "block" : "none";
-        document.getElementById("accBtn").textContent = mode === "reg" ? "Creează cont" : "Intră în cont";
-        document.getElementById
+      <p style="margin:4px 0">🔑 Crate
