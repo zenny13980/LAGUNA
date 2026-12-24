@@ -3,104 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LAGUNA STORE</title>
+  <title>LAGUNA SITE</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 14px;
-      background: #090d16;
-      color: #f4f4f5;
-      font-family: system-ui, -apple-system, Arial, Helvetica, sans-serif;
+      background-color: #0b1020;
+      color: #eef2ff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     }
-    .page {
-      max-width: 640px;
+    .wrap {
+      max-width: 560px;
       margin: 0 auto;
+      background-color: #121a33;
+      border: 2px solid #334155;
+      border-radius: 26px;
+      padding: 24px 18px;
     }
-    .header {
-      background: #121a2e;
-      border: 1px solid #263454;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      text-align: center;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
     }
-    .header h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
-      letter-spacing: 2px;
-    }
-    .header p {
-      margin: 0 0 12px;
+    .sub {
+      margin: 0 0 18px;
       color: #cbd5e1;
-      font-size: 14px;
+      font-size: 18px;
     }
-    .row-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
+    .stack {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #3b4f7a;
-      background: #1d2946;
-      color: #fff;
+    .big-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 24px;
+      border: 2px solid #64748b;
+      background-color: #273046;
+      color: #ffffff;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
+      text-align: left;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
       cursor: pointer;
     }
-    .btn.blue { background: #2563eb; border-color: #60a5fa; }
+    .big-btn.store {
+      background-color: #2563eb;
+      border-color: #93c5fd;
+    }
+    .big-btn.support {
+      background-color: #1d3547;
+      border-color: #7dd3fc;
+    }
     .card {
-      background: #121622;
-      border: 1px solid #273047;
+      background-color: #141318;
+      border: 2px solid #3f3f46;
+      border-radius: 22px;
+      padding: 22px 18px;
+    }
+    .kicker {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .card p {
+      margin: 0;
+      color: #e4e4e7;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    /* Meniu Store integrat */
+    .store-menu {
+      display: none;
+      background-color: #141312;
+      border: 2px solid #60a5fa;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .store-menu.open { display: block; }
+    .store-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .store-head h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .close-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #64748b;
+      background-color: #1e293b;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #191817;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .cat-row span.price {
+      color: #7dd3fc;
+      font-size: 14px;
+    }
+
+    /* Card LIVRARE din poză */
+    .livrare-box {
+      background-color: #141312;
+      border: 1px solid #27272a;
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 20px;
-    }
-    .menu-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 13px 14px;
-      margin-bottom: 8px;
-      border-radius: 12px;
-      border: 1px solid #2b3652;
-      background: #182033;
-      color: #fff;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .menu-btn:last-child { margin-bottom: 0; }
-    .section { display: none; }
-    .section.show { display: block; }
-
-    /* Secțiunea LIVRARE din poză */
-    .livrare-card {
-      background: #141312;
-      border: 1px solid #27272a;
-      border-radius: 20px;
-      padding: 20px 16px;
-      margin-bottom: 14px;
-    }
-    .livrare-kicker {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #a1a1aa;
-      text-transform: uppercase;
-      margin: 0 0 6px;
-    }
     .livrare-title {
-      margin: 0 0 16px;
+      margin: 4px 0 14px;
       font-size: 22px;
       font-weight: 900;
       color: #d4d4d8;
@@ -108,29 +154,29 @@
     }
     .steps-list {
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
     .step-item {
-      background: #191817;
+      background-color: #191817;
       border: 1px solid #27272a;
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 14px;
     }
     .step-badge {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      background: #2e343b;
+      background-color: #2e343b;
       color: #ffffff;
       font-weight: 800;
       font-size: 14px;
       display: grid;
       place-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .step-head {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       font-size: 17px;
       font-weight: 800;
       color: #ffffff;
@@ -143,321 +189,19 @@
       line-height: 1.45;
     }
 
-    .prod {
-      background: #171c2b;
-      border: 1px solid #2c3754;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
+    .panel {
+      display: none;
+      background-color: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
-    .prod-title { font-size: 18px; font-weight: bold; margin: 0 0 4px; }
-    .prod-price { color: #38bdf8; font-weight: bold; margin: 0 0 6px; }
-    .prod-desc { color: #cbd5e1; font-size: 14px; margin: 0 0 10px; }
-    .hide { display: none; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0b101b;
-      color: #fff;
+    .panel.open { display: block; }
+    .panel h3 { margin: 0 0 10px; font-size: 20px; }
+    .panel ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #cbd5e1;
       font-size: 15px;
-      margin-bottom: 10px;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      background: #171c2b;
-      border-radius: 10px;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    pre {
-      background: #070a12;
-      border: 1px solid #2563eb;
-      border-radius: 10px;
-      padding: 10px;
-      white-space: pre-wrap;
-      font-size: 13px;
-      color: #dbeafe;
-    }
-    .msg { color: #93c5fd; font-size: 14px; margin-top: 8px; }
-    .footer {
-      background: #121a2e;
-      border: 1px solid #263454;
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <div class="header">
-      <h1>LAGUNA STORE</h1>
-      <p>Rankuri, Cosmetice, Crate Keys, Gems, LagunaPoints și Money</p>
-      <div class="row-btns">
-        <button class="btn" type="button" onclick="openTab('menu')">Meniu</button>
-        <button class="btn blue" type="button" onclick="openTab('cart')">Coș (<span id="count">0</span>)</button>
-        <a class="btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Support</a>
-      </div>
-    </div>
-
-    <div id="tab-menu" class="section show">
-      <div class="card">
-        <h2>MENIU</h2>
-        <button class="menu-btn" type="button" onclick="openTab('rankuri')">👑 Rankuri</button>
-        <button class="menu-btn" type="button" onclick="openTab('cosmetice')">✨ Cosmetice</button>
-        <button class="menu-btn" type="button" onclick="openTab('keys')">🔑 Crate Keys</button>
-        <button class="menu-btn" type="button" onclick="openTab('gems')">💎 Gems</button>
-        <button class="menu-btn" type="button" onclick="openTab('points')">🪙 LagunaPoints</button>
-        <button class="menu-btn" type="button" onclick="openTab('money')">💰 Money</button>
-      </div>
-
-      <!-- Secțiunea LIVRARE exact ca în imagine -->
-      <div class="livrare-card">
-        <p class="livrare-kicker">LIVRARE</p>
-        <h2 class="livrare-title">Cum primești produsul</h2>
-        <div class="steps-list">
-          <div class="step-item">
-            <div class="step-badge">1</div>
-            <h3 class="step-head">Alegi produsul</h3>
-            <p class="step-text">Deschide produsul dorit și apasă Cumpără.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-badge">2</div>
-            <h3 class="step-head">Confirmi pe Discord</h3>
-            <p class="step-text">Scrie-i lui @zeeny._.13 și finalizezi plata.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-badge">3</div>
-            <h3 class="step-head">Primești în joc</h3>
-            <p class="step-text">Produsul se livrează direct pe contul tău de Minecraft.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="tab-rankuri" class="card section">
-      <h2>Rankuri</h2>
-      <div class="prod">
-        <div class="prod-title">Willow (Abonament)</div>
-        <div class="prod-price">4.99 EUR</div>
-        <div class="prod-desc">Prefix Willow, 3x /sethome, kit zilnic.</div>
-        <button class="btn blue" type="button" onclick="addCart('Willow', 4.99)">Cumpără</button>
-      </div>
-      <div class="prod">
-        <div class="prod-title">Infernal</div>
-        <div class="prod-price">9.99 EUR</div>
-        <div class="prod-desc">Prefix Infernal, 6x /sethome, /enderchest.</div>
-        <button class="btn blue" type="button" onclick="addCart('Infernal', 9.99)">Cumpără</button>
-      </div>
-      <div class="prod">
-        <div class="prod-title">Immortal</div>
-        <div class="prod-price">14.99 EUR</div>
-        <div class="prod-desc">Prefix Immortal, /fly lobby, 10x /sethome.</div>
-        <button class="btn blue" type="button" onclick="addCart('Immortal', 14.99)">Cumpără</button>
-      </div>
-      <button class="btn" type="button" onclick="openTab('menu')">Înapoi la Meniu</button>
-    </div>
-
-    <div id="tab-cosmetice" class="card section">
-      <h2>Cosmetice</h2>
-      <div class="prod">
-        <div class="prod-title">Elytra Trails Pack</div>
-        <div class="prod-price">3.99 EUR</div>
-        <div class="prod-desc">Particule vizuale la zbor.</div>
-        <button class="btn blue" type="button" onclick="addCart('Elytra Trails Pack', 3.99)">Cumpără</button>
-      </div>
-      <div class="prod">
-        <div class="prod-title">Kill Effects Pack</div>
-        <div class="prod-price">4.99 EUR</div>
-        <div class="prod-desc">Efecte la eliminare.</div>
-        <button class="btn blue" type="button" onclick="addCart('Kill Effects Pack', 4.99)">Cumpără</button>
-      </div>
-      <button class="btn" type="button" onclick="openTab('menu')">Înapoi la Meniu</button>
-    </div>
-
-    <div id="tab-keys" class="card section">
-      <h2>Crate Keys</h2>
-      <div class="prod">
-        <div class="prod-title">3x Laguna Key</div>
-        <div class="prod-price">4.99 EUR</div>
-        <div class="prod-desc">Chei Survival.</div>
-        <button class="btn blue" type="button" onclick="addCart('3x Laguna Key', 4.99)">Cumpără</button>
-      </div>
-      <div class="prod">
-        <div class="prod-title">5x PvP Mace Key</div>
-        <div class="prod-price">12.99 EUR</div>
-        <div class="prod-desc">Chei CPvP.</div>
-        <button class="btn blue" type="button" onclick="addCart('5x PvP Mace Key', 12.99)">Cumpără</button>
-      </div>
-      <button class="btn" type="button" onclick="openTab('menu')">Înapoi la Meniu</button>
-    </div>
-
-    <div id="tab-gems" class="card section">
-      <h2>Gems</h2>
-      <div class="prod">
-        <div class="prod-title">1,000 Gems</div>
-        <div class="prod-price">5.99 EUR</div>
-        <div class="prod-desc">Monedă premium.</div>
-        <button class="btn blue" type="button" onclick="addCart('1,000 Gems', 5.99)">Cumpără</button>
-      </div>
-      <button class="btn" type="button" onclick="openTab('menu')">Înapoi la Meniu</button>
-    </div>
-
-    <div id="tab-points" class="card section">
-      <h2>LagunaPoints</h2>
-      <div class="prod">
-        <div class="prod-title">500 LagunaPoints</div>
-        <div class="prod-price">3.99 EUR</div>
-        <div class="prod-desc">Puncte comunitate.</div>
-        <button class="btn blue" type="button" onclick="addCart('500 LagunaPoints', 3.99)">Cumpără</button>
-      </div>
-      <button class="btn" type="button" onclick="openTab('menu')">Înapoi la Meniu</button>
-    </div>
-
-    <div id="tab-money" class="card section">
-      <h2>Money</h2>
-      <div class="prod">
-        <div class="prod-title">$250,000 In-Game</div>
-        <div class="prod-price">4.49 EUR</div>
-        <div class="prod-desc">Bani economie.</div>
-        <button class="btn blue" type="button" onclick="addCart('$250,000 In-Game', 4.49)">Cumpără</button>
-      </div>
-      <button class="btn" type="button" onclick="openTab('menu')">Înapoi la Meniu</button>
-    </div>
-
-    <div id="tab-cart" class="card section">
-      <h2>Coș</h2>
-      <input id="nick" type="text" placeholder="Nickname Minecraft">
-      <div id="cartItems"></div>
-      <p id="total" class="prod-price">Total: 0.00 EUR</p>
-      <div class="row-btns" style="justify-content:flex-start;">
-        <button class="btn blue" type="button" onclick="makeOrder()">Generează comandă</button>
-        <button class="btn" type="button" onclick="clearCart()">Golește</button>
-        <button class="btn" type="button" onclick="openTab('menu')">Meniu</button>
-      </div>
-      <pre id="orderBox" class="hide"></pre>
-      <div id="msg" class="msg"></div>
-    </div>
-
-    <div class="footer">
-      Dacă vreți să cumpărați, dați mesaj pe Discord la <b>zeeny._.13</b>.<br>
-      <div class="row-btns" style="margin-top:10px;">
-        <button class="btn" type="button" onclick="copyUser()">Copiază zeeny._.13</button>
-        <a class="btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Discord Support</a>
-      </div>
-      <div id="fmsg" class="msg"></div>
-    </div>
-  </div>
-
-  <script>
-    var cart = [];
-    var tabs = ["menu", "rankuri", "cosmetice", "keys", "gems", "points", "money", "cart"];
-
-    function openTab(name) {
-      for (var i = 0; i < tabs.length; i++) {
-        var el = document.getElementById("tab-" + tabs[i]);
-        if (!el) continue;
-        if (tabs[i] === name) {
-          el.className = (tabs[i] === "menu") ? "section show" : "card section show";
-        } else {
-          el.className = (tabs[i] === "menu") ? "section" : "card section";
-        }
-      }
-      renderCart();
-      window.scrollTo(0, 0);
-    }
-
-    function addCart(name, price) {
-      for (var i = 0; i < cart.length; i++) {
-        if (cart[i].name === name) { cart[i].qty++; openTab("cart"); return; }
-      }
-      cart.push({ name: name, price: price, qty: 1 });
-      openTab("cart");
-    }
-
-    function removeAt(i) {
-      cart.splice(i, 1);
-      renderCart();
-    }
-
-    function clearCart() {
-      cart = [];
-      document.getElementById("orderBox").className = "hide";
-      document.getElementById("msg").textContent = "";
-      renderCart();
-    }
-
-    function renderCart() {
-      var box = document.getElementById("cartItems");
-      var total = 0, qty = 0;
-      box.innerHTML = "";
-      if (!cart.length) {
-        box.innerHTML = '<div class="cart-item">Coșul este gol.</div>';
-      } else {
-        for (var i = 0; i < cart.length; i++) {
-          var it = cart[i];
-          qty += it.qty;
-          total += it.qty * it.price;
-          var d = document.createElement("div");
-          d.className = "cart-item";
-          d.textContent = it.qty + "x " + it.name + " - " + (it.qty * it.price).toFixed(2) + " EUR";
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "btn";
-          b.textContent = "X";
-          b.setAttribute("data-i", i);
-          b.onclick = function () { removeAt(Number(this.getAttribute("data-i"))); };
-          d.appendChild(b);
-          box.appendChild(d);
-        }
-      }
-      document.getElementById("count").textContent = qty;
-      document.getElementById("total").textContent = "Total: " + total.toFixed(2) + " EUR";
-    }
-
-    function makeOrder() {
-      var nick = document.getElementById("nick").value.trim();
-      var msg = document.getElementById("msg");
-      if (!nick) { msg.textContent = "Scrie nickname-ul de Minecraft."; return; }
-      if (!cart.length) { msg.textContent = "Adaugă un produs."; return; }
-      var total = 0, lines = ["LAGUNA STORE", "Nick: " + nick];
-      for (var i = 0; i < cart.length; i++) {
-        var sub = cart[i].qty * cart[i].price;
-        total += sub;
-        lines.push("- " + cart[i].qty + "x " + cart[i].name + " (" + sub.toFixed(2) + " EUR)");
-      }
-      lines.push("Total: " + total.toFixed(2) + " EUR");
-      lines.push("Contact: zeeny._.13");
-      var text = lines.join("\n");
-      var out = document.getElementById("orderBox");
-      out.textContent = text;
-      out.className = "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          msg.textContent = "Comanda a fost copiată.";
-        }, function () { msg.textContent = "Copiază manual comanda."; });
-      }
-    }
-
-    function copyUser() {
-      var fmsg = document.getElementById("fmsg");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("zeeny._.13").then(function () {
-          fmsg.textContent = "Copiat: zeeny._.13";
-        }, function () { fmsg.textContent = "zeeny._.13"; });
-      }
-    }
-
-    renderCart();
-  </script>
-</body>
-</html>
-
+      line-height: 1.6;
