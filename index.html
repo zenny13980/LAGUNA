@@ -86,6 +86,71 @@
       font-size: 17px;
       line-height: 1.5;
     }
+
+    /* Meniu Store integrat */
+    .store-menu {
+      display: none;
+      background-color: #0f172a;
+      border: 2px solid #60a5fa;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .store-menu.open { display: block; }
+    .store-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .store-head h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .close-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #64748b;
+      background-color: #1e293b;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #141318;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .cat-row span.price {
+      color: #7dd3fc;
+      font-size: 14px;
+    }
+    .store-menu-footer {
+      background-color: #141b34;
+      border: 1px solid #60a5fa;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .store-menu-footer p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #f4f4f5;
+    }
+
     .panel {
       display: none;
       background-color: #0f172a;
@@ -95,10 +160,7 @@
       margin-bottom: 14px;
     }
     .panel.open { display: block; }
-    .panel h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
+    .panel h3 { margin: 0 0 10px; font-size: 20px; }
     .panel ul {
       margin: 0;
       padding-left: 20px;
@@ -106,6 +168,7 @@
       font-size: 15px;
       line-height: 1.6;
     }
+
     .buy-box {
       background-color: #141b34;
       border: 2px solid #60a5fa;
@@ -137,9 +200,7 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .pill.primary {
-      background-color: #2563eb;
-    }
+    .pill.primary { background-color: #2563eb; }
     .status {
       margin-top: 8px;
       min-height: 1.2em;
@@ -155,10 +216,37 @@
 
     <div class="stack">
       <a class="big-btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">Discord — Join the community</a>
-      <a class="big-btn store" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener noreferrer">Store — Deschide magazinul</a>
+      <button class="big-btn store" type="button" onclick="toggleStoreMenu()">Store — Meniu magazin</button>
       <button class="big-btn" type="button" onclick="togglePanel('rulesPanel')">Reguli</button>
       <button class="big-btn support" type="button" onclick="togglePanel('supportPanel')">Support</button>
     </div>
+
+    <!-- Meniu Store (cu mesajul de cumpărare jos) -->
+    <section id="storeMenu" class="store-menu">
+      <div class="store-head">
+        <h3>Meniu Store</h3>
+        <button class="close-btn" type="button" onclick="toggleStoreMenu(false)">Închide</button>
+      </div>
+
+      <div class="cat-list">
+        <div class="cat-row"><span>👑 Rankuri (Willow, Infernal, Immortal)</span><span class="price">de la 4.99 EUR</span></div>
+        <div class="cat-row"><span>🔑 Crate Keys (Laguna, PvP Mace)</span><span class="price">de la 4.99 EUR</span></div>
+        <div class="cat-row"><span>✨ Cosmetice (Elytra Trails, Kill Effects)</span><span class="price">de la 3.99 EUR</span></div>
+        <div class="cat-row"><span>💎 Gems</span><span class="price">de la 5.99 EUR</span></div>
+        <div class="cat-row"><span>🪙 LagunaPoints</span><span class="price">de la 3.99 EUR</span></div>
+        <div class="cat-row"><span>💰 Money</span><span class="price">de la 4.49 EUR</span></div>
+      </div>
+
+      <div class="store-menu-footer">
+        <p>Dacă vreți să cumpărați, trimiteți mesaj lui <strong>zeeny._.13</strong> pe Discord.</p>
+        <div class="buy-actions">
+          <a class="pill primary" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener noreferrer">Deschide Store</a>
+          <button class="pill" type="button" onclick="copyUser('storeStatus')">Copiază zeeny._.13</button>
+          <a class="pill" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Ticket Support</a>
+        </div>
+        <div id="storeStatus" class="status"></div>
+      </div>
+    </section>
 
     <div id="rulesPanel" class="panel">
       <h3>Reguli LAGUNA</h3>
@@ -187,14 +275,21 @@
       <p>Dacă vreți să cumpărați, trimiteți mesaj lui <strong>zeeny._.13</strong> pe Discord.</p>
       <div class="buy-actions">
         <a class="pill primary" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener noreferrer">Intră pe Store</a>
-        <button class="pill" type="button" onclick="copyUser()">Copiază zeeny._.13</button>
+        <button class="pill" type="button" onclick="copyUser('mainStatus')">Copiază zeeny._.13</button>
         <a class="pill" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Ticket Support</a>
       </div>
-      <div id="status" class="status"></div>
+      <div id="mainStatus" class="status"></div>
     </footer>
   </div>
 
   <script>
+    function toggleStoreMenu(force) {
+      var menu = document.getElementById("storeMenu");
+      if (!menu) return;
+      if (typeof force === "boolean") menu.classList.toggle("open", force);
+      else menu.classList.toggle("open");
+    }
+
     function togglePanel(id) {
       var panels = ["rulesPanel", "supportPanel"];
       for (var i = 0; i < panels.length; i++) {
@@ -205,8 +300,9 @@
       }
     }
 
-    function copyUser() {
-      var st = document.getElementById("status");
+    function copyUser(targetId) {
+      var st = document.getElementById(targetId);
+      if (!st) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText("zeeny._.13").then(function () {
           st.textContent = "Copiat: zeeny._.13";
