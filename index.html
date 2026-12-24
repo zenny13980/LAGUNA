@@ -19,7 +19,6 @@
     .site-logo{height:30px;width:auto;border-radius:6px;border:1px solid #2b4a4d}
     .btn{display:block;width:100%;margin:10px 0;padding:15px 16px;border-radius:16px;border:2px solid #64748b;background:#273046;color:#fff;font-size:19px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
     .blue{background:#2563eb;border-color:#93c5fd}
-    .owner-btn{background:#3b1322;border-color:#fb7185}
     .ip-card{margin:12px 0;padding:14px;border-radius:16px;background:#161b2e;border:2px solid #475569}
     .ip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .ip-msg{margin-top:8px;font-size:13px;font-weight:700;color:#fca5a5;min-height:18px}
@@ -98,7 +97,6 @@
     <button class="btn blue" type="button" onclick="togglePanel('pStore')">Store</button>
     <button class="btn" type="button" onclick="togglePanel('pRules')">Reguli</button>
     <button class="btn" type="button" onclick="togglePanel('pSupport')">Support</button>
-    <button class="btn owner-btn" type="button" onclick="togglePanel('pOwner')">Owner</button>
 
     <div id="pWelcome" class="panel">
       <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
@@ -131,14 +129,14 @@
     </div>
 
     <div id="pOwner" class="panel owner-panel">
-      <div style="font-size:12px;letter-spacing:2px;color:#fda4af;font-weight:700">MENIU OWNER</div>
+      <div style="font-size:12px;letter-spacing:2px;color:#fda4af;font-weight:700">MENIU OWNER (#owner)</div>
       <h2 style="margin:4px 0 8px">Panou Owner LAGUNA SMP</h2>
       <div class="step">
         <div><b>Status IP:</b> <span id="ownerStatus">Nu e gata server încă.</span></div>
         <button class="linkbtn owner-pill" type="button" onclick="toggleIpReady()">Schimbă status IP</button>
       </div>
       <div class="step">
-        <div><b>Link rapid Owner:</b></div>
+        <div><b>Link direct Owner:</b></div>
         <button class="linkbtn darkbtn" type="button" onclick="copyOwnerLink()">Copiază link #owner</button>
         <div id="ownerInfo" class="msg"></div>
       </div>
