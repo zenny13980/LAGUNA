@@ -13,27 +13,20 @@
     h1{margin:10px 0 6px;font-size:30px;line-height:1.15}
     p{margin:0;color:#cbd5e1;font-size:15px;line-height:1.5}
     .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
-    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
     .cta-ghost{background:#0b0908;color:#f8fafc;border:1px solid rgba(255,255,255,.18)}
-    .cta-ghost:hover{border-color:rgba(255,255,255,.45);transform:translateY(-1px)}
     .card,.panel,.auth{background:#111827;border:1px solid #334155;border-radius:16px;padding:16px;margin:10px 0}
     .auth{max-width:440px;margin:28px auto}
     .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
     .btn{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid #334155;background:#1f2937;color:#fff;font-size:16px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
-    .btn:hover{border-color:#f5bd38}
-    .btn.dc{background:#5865f2;border-color:#93c5fd}
-    .btn.ig{background:#701a75;border-color:#f472b6}
-    .btn.tt{background:#090a0f;border-color:#25f4ee}
-    .btn.gold{background:#f5bd38;color:#1b1305;border-color:#f5bd38}
-    .panel{display:none;background:#0f172a;border-color:#475569}
-    .panel.open{display:block}
-    .pill{display:inline-block;margin:6px 6px 0 0;padding:7px 12px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:12px}
-    .pill.gold{background:#f5bd38;color:#1b1305}
-    .pill.dark{background:#1e293b;border:1px solid #64748b}
-    .pill.warn{background:#b45309}
+    .btn.dc{background:#5865f2;border-color:#93c5fd}.btn.ig{background:#701a75;border-color:#f472b6}.btn.tt{background:#090a0f;border-color:#25f4ee}.btn.gold{background:#f5bd38;color:#1b1305;border-color:#f5bd38}
+    .panel{display:none;background:#0f172a;border-color:#475569}.panel.open{display:block}
+    .pill{display:inline-block;margin:5px 5px 0 0;padding:7px 12px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;font-size:12px}
+    .pill.gold{background:#f5bd38;color:#1b1305}.pill.dark{background:#1e293b;border:1px solid #64748b}.pill.warn{background:#b45309;cursor:pointer}
     .inp{width:100%;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px}
     .msg{font-size:13px;color:#93c5fd;min-height:18px;margin-top:6px}
     .mono{font-family:ui-monospace,Consolas,monospace;color:#fde68a}
+    .rbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
     #site{display:none}
   </style>
 </head>
@@ -75,6 +68,12 @@
       <div id="ipMsg" class="msg"></div>
     </div>
 
+    <div class="card">
+      <div style="font-size:12px;color:#94a3b8">RANKS PE SITE (SETATE DIN ADMIN PANEL)</div>
+      <div id="siteRanks" class="rbar"></div>
+      <div id="rMsg" class="msg"></div>
+    </div>
+
     <button class="btn" type="button" data-p="pWel">Welcome &amp; Info</button>
     <a class="btn dc" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord Comunitate</a>
     <button class="btn ig" type="button" data-p="pIg">Instagram</button>
@@ -85,33 +84,44 @@
     <div id="pIg" class="panel"><a class="pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide @zenny._.133</a></div>
     <div id="pTt" class="panel"><a class="pill dark" href="https://www.tiktok.com/@laguna.smp" target="_blank" rel="noopener">Deschide @laguna.smp</a></div>
     <div id="pStore" class="panel">
-      <div id="ranks"></div>
-      <div style="margin-top:8px;font-size:13px;color:#cbd5e1">Rank lipsă? Trimite dovada la @zeeny._.13 sau deschide Store.</div>
+      <div style="font-size:13px;color:#cbd5e1">Rank curent: <b id="curRank" class="mono">Member</b></div>
       <a class="pill gold" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
-      <div id="rMsg" class="msg"></div>
     </div>
   </div>
 
   <script>
     (function(){
-      var RANKS=["Member","Willow","Infernal","Immortal"];
-      var S={user:"",rank:"Member",ip:"play.laguna-smp.ro"};
+      var RANKS=["Member","Willow","Infernal","Immortal","Helper","Moderator","Admin","Owner"];
+      var S={user:"",ip:"play.laguna-smp.ro",ranks:{}};
       var $=function(id){return document.getElementById(id);};
-      try{Object.assign(S,JSON.parse(sessionStorage.getItem("laguna_hub_v1")||"{}"));}catch(e){}
-      function save(){try{sessionStorage.setItem("laguna_hub_v1",JSON.stringify(S));}catch(e){}}
+      try{Object.assign(S,JSON.parse(sessionStorage.getItem("laguna_hub_v2")||"{}"));}catch(e){}
+      function loadHash(){
+        try{
+          if(location.hash.indexOf("#ranks=")===0){
+            var p=JSON.parse(decodeURIComponent(location.hash.slice(7)));
+            if(p&&typeof p==="object"){S.ranks=p;save();}
+          }
+        }catch(e){}
+      }
+      function save(){try{sessionStorage.setItem("laguna_hub_v2",JSON.stringify(S));}catch(e){}}
+      function getRank(){
+        var k=(S.user||"").toLowerCase();
+        return (S.ranks&&S.ranks[k]&&S.ranks[k].rank)?S.ranks[k].rank:"Member";
+      }
       function render(){
+        loadHash();
         var logged=!!S.user;
         $("auth").style.display=logged?"none":"block";
         $("site").style.display=logged?"block":"none";
         if(!logged)return;
-        $("nick").textContent=S.user+" • "+S.rank;
+        var rk=getRank();
+        $("nick").textContent=S.user+" • "+rk;
+        $("curRank").textContent=rk;
         $("ipLbl").textContent=S.ip;
-        $("ranks").innerHTML=RANKS.map(function(r){
-          return '<button class="pill '+(S.rank===r?"gold":"dark")+'" data-r="'+r+'" type="button">'+r+'</button>';
+        $("siteRanks").innerHTML=RANKS.map(function(r){
+          return '<span class="pill '+(rk===r?"gold":"dark")+'">'+r+'</span>';
         }).join("");
-        document.querySelectorAll("[data-r]").forEach(function(b){
-          b.onclick=function(){S.rank=b.dataset.r;save();$("rMsg").textContent="Rank selectat local: "+S.rank;render();};
-        });
+        $("rMsg").textContent="Rank-ul tău este controlat din Admin Panel.";
       }
       $("loginBtn").onclick=function(){
         var u=$("u").value.trim(),p=$("p").value;
