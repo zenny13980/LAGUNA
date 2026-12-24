@@ -12,6 +12,48 @@
     instagram: "https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk"
   };
 
+  var QUESTIONS = [
+    {
+      q: "Ai copiat deja IP-ul play.laguna-smp.ro pentru intrarea pe server?",
+      a: function (sess, ip) {
+        return "IP-ul activ este " + ip + ". Folosește butonul Copiază IP de sus, iar dacă ai lag sau probleme la conectare deschide un ticket la Cere ajutor.";
+      }
+    },
+    {
+      q: "Cum ți se pare rank-ul tău actual și ai verificat pachetele din Store?",
+      a: function (sess) {
+        return 'Acum ești pe ' + sess.user + ' cu rank-ul ' + sess.rank + '. Poți compara pachetele în <a class="pill gold" href="' + SITE_DATA.store + '" target="_blank" rel="noopener">Store &amp; Ranks</a>.';
+      }
+    },
+    {
+      q: "Ești gata de CPvP, efecte mace și crate-uri sau intri prima dată pe Survival?",
+      a: function () {
+        return SITE_DATA.welcome;
+      }
+    },
+    {
+      q: "Ai intrat deja pe Discord-ul comunității pentru anunțuri și event-uri?",
+      a: function () {
+        return 'Link-ul direct este aici: <a class="pill" href="' + SITE_DATA.discord + '" target="_blank" rel="noopener">Discord Comunitate</a>.';
+      }
+    },
+    {
+      q: "Ai văzut ultimele clipuri și postări de pe TikTok sau Instagram?",
+      a: function () {
+        return 'Te așteptăm pe <a class="pill dark" href="' + SITE_DATA.tiktok + '" target="_blank" rel="noopener">TikTok</a> și <a class="pill" href="' + SITE_DATA.instagram + '" target="_blank" rel="noopener">Instagram</a>.';
+      }
+    },
+    {
+      q: "Ai vreo nelămurire despre reguli, donații sau un bug pe server?",
+      a: function () {
+        return 'Cel mai rapid rezolvi prin <a class="pill gold" href="' + SITE_DATA.help + '" target="_blank" rel="noopener">Cere ajutor</a>.';
+      }
+    }
+  ];
+
+  var stepIndex = 0;
+  var lastAnswer = "";
+
   function readCookie(name) {
     var parts = document.cookie.split(";");
     for (var i = 0; i < parts.length; i++) {
@@ -41,73 +83,84 @@
     return (el && el.textContent && el.textContent.trim()) || SITE_DATA.ip;
   }
 
-  function buildAnswer(query) {
-    var s = String(query || "").toLowerCase();
-    var sess = getSession();
-    var ip = getLiveIp();
-
-    if (s.indexOf("ip") !== -1 || s.indexOf("server") !== -1) {
-      return "IP server: " + ip;
-    }
-    if (s.indexOf("cont") !== -1 || s.indexOf("rank") !== -1 || s.indexOf("cine") !== -1) {
-      return "Cont activ: " + sess.user + " • Rank: " + sess.rank;
-    }
-    if (s.indexOf("welcome") !== -1 || s.indexOf("info") !== -1 || s.indexOf("mace") !== -1 || s.indexOf("crate") !== -1) {
-      return SITE_DATA.welcome;
-    }
-    if (s.indexOf("discord") !== -1) {
-      return 'Discord Comunitate: <a class="pill" href="' + SITE_DATA.discord + '" target="_blank" rel="noopener">Intră pe Discord</a>';
-    }
-    if (s.indexOf("ajutor") !== -1 || s.indexOf("ticket") !== -1) {
-      return 'Suport: <a class="pill gold" href="' + SITE_DATA.help + '" target="_blank" rel="noopener">Cere ajutor</a>';
-    }
-    if (s.indexOf("store") !== -1 || s.indexOf("shop") !== -1) {
-      return 'Store & Ranks: <a class="pill gold" href="' + SITE_DATA.store + '" target="_blank" rel="noopener">Deschide Store</a>';
-    }
-    if (s.indexOf("tiktok") !== -1 || s.indexOf("tk") !== -1) {
-      return 'TikTok: <a class="pill dark" href="' + SITE_DATA.tiktok + '" target="_blank" rel="noopener">@zenny._.13</a>';
-    }
-    if (s.indexOf("ig") !== -1 || s.indexOf("insta") !== -1) {
-      return 'Instagram: <a class="pill" href="' + SITE_DATA.instagram + '" target="_blank" rel="noopener">@zenny._.133</a>';
-    }
-    return "Cont: " + sess.user + " (" + sess.rank + ") • IP: " + ip + " • " + SITE_DATA.welcome;
+  function currentQuestion() {
+    return QUESTIONS[stepIndex % QUESTIONS.length];
   }
 
-  function renderPanel(topic) {
+  function renderPanel(showAnswer) {
     var panel = document.getElementById("pAi");
     if (!panel) return;
+
     var sess = getSession();
     var ip = getLiveIp();
-    var text = topic
-      ? buildAnswer(topic)
-      : "Salut, " + sess.user + " (" + sess.rank + "). IP: " + ip + ". Alege un subiect:";
+    var item = currentQuestion();
 
-    panel.innerHTML =
-      '<div style="font-size:13px;color:#e2e8f0;margin-bottom:8px">' + text + "</div>" +
+    var html =
+      '<div style="font-size:12px;color:#94a3b8;margin-bottom:4px">LAGUNA AI • ' + sess.user + " (" + sess.rank + ")</div>" +
+      '<div style="font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:8px">' + item.q + "</div>";
+
+    if (showAnswer && lastAnswer) {
+      html += '<div style="font-size:13px;color:#fde68a;margin-bottom:10px">' + lastAnswer + "</div>";
+    }
+
+    html +=
       '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
-        '<button type="button" class="pill dark" data-ai="ip" style="cursor:pointer">IP</button>' +
-        '<button type="button" class="pill dark" data-ai="welcome" style="cursor:pointer">Info</button>' +
-        '<button type="button" class="pill dark" data-ai="rank" style="cursor:pointer">Cont &amp; Rank</button>' +
-        '<button type="button" class="pill dark" data-ai="store" style="cursor:pointer">Store</button>' +
-        '<button type="button" class="pill dark" data-ai="discord" style="cursor:pointer">Discord</button>' +
-        '<button type="button" class="pill dark" data-ai="ajutor" style="cursor:pointer">Ajutor</button>' +
+        '<button type="button" class="pill gold" data-ai-act="yes" style="cursor:pointer">Da</button>' +
+        '<button type="button" class="pill dark" data-ai-act="no" style="cursor:pointer">Nu încă</button>' +
+        '<button type="button" class="pill" data-ai-act="next" style="cursor:pointer">Altă întrebare</button>' +
       "</div>";
 
-    panel.querySelectorAll("[data-ai]").forEach(function (btn) {
-      btn.onclick = function () {
-        renderPanel(btn.getAttribute("data-ai"));
+    panel.innerHTML = html;
+
+    var yesBtn = panel.querySelector('[data-ai-act="yes"]');
+    var noBtn = panel.querySelector('[data-ai-act="no"]');
+    var nextBtn = panel.querySelector('[data-ai-act="next"]');
+
+    if (yesBtn) {
+      yesBtn.onclick = function () {
+        lastAnswer = "Super! " + item.a(sess, ip);
+        renderPanel(true);
       };
+    }
+    if (noBtn) {
+      noBtn.onclick = function () {
+        lastAnswer = item.a(sess, ip);
+        renderPanel(true);
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = function () {
+        stepIndex = (stepIndex + 1) % QUESTIONS.length;
+        lastAnswer = "";
+        renderPanel(false);
+      };
+    }
+  }
+
+  function init() {
+    renderPanel(false);
+    document.querySelectorAll('[data-p="pAi"]').forEach(function (btn) {
+      if (btn.dataset.aiBound) return;
+      btn.dataset.aiBound = "1";
+      btn.addEventListener("click", function () {
+        renderPanel(false);
+      });
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    renderPanel("");
-    document.querySelectorAll('[data-p="pAi"]').forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        renderPanel("");
-      });
-    });
-  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 
-  window.LagunaAI = { ask: buildAnswer, session: getSession };
+  window.LagunaAI = {
+    nextQuestion: function () {
+      stepIndex = (stepIndex + 1) % QUESTIONS.length;
+      lastAnswer = "";
+      renderPanel(false);
+      return currentQuestion().q;
+    },
+    session: getSession
+  };
 })();
