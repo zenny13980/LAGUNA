@@ -29,7 +29,6 @@
     .inp{width:100%;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px}
     .msg{font-size:13px;color:#93c5fd;min-height:18px;margin-top:6px}
     .mono{font-family:ui-monospace,Consolas,monospace;color:#fde68a}
-    .rbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
     #site{display:none}
   </style>
 </head>
@@ -78,12 +77,6 @@
       <div id="ipMsg" class="msg"></div>
     </div>
 
-    <div class="card">
-      <div style="font-size:12px;color:#94a3b8">RANKS PE SITE</div>
-      <div id="siteRanks" class="rbar"></div>
-      <div id="rMsg" class="msg"></div>
-    </div>
-
     <button class="btn" type="button" data-p="pWel">Welcome &amp; Info</button>
     <a class="btn dc" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord Comunitate</a>
     <button class="btn ig" type="button" data-p="pIg">Instagram</button>
@@ -101,7 +94,6 @@
 
   <script>
     (function(){
-      var RANKS=["Member","Willow","Infernal","Immortal","Helper","Moderator","Admin","Owner"];
       var STORE_KEY="laguna_hub_persistent_v3";
       var COOKIE_KEY="laguna_hub_user";
       var S={user:"",ip:"play.laguna-smp.ro",ranks:{},users:{}};
@@ -194,10 +186,6 @@
         $("nick").textContent=S.user+" • "+rk;
         $("curRank").textContent=rk;
         $("ipLbl").textContent=S.ip;
-        $("siteRanks").innerHTML=RANKS.map(function(r){
-          return '<span class="pill '+(rk===r?"gold":"dark")+'">'+r+'</span>';
-        }).join("");
-        $("rMsg").textContent="Sesiune păstrată în browser.";
       }
       $("tabLogin").onclick=function(){setMode("login");};
       $("tabRegister").onclick=function(){setMode("register");};
