@@ -19,16 +19,19 @@
     .site-logo{height:30px;width:auto;border-radius:6px;border:1px solid #2b4a4d}
     .btn{display:block;width:100%;margin:10px 0;padding:15px 16px;border-radius:16px;border:2px solid #64748b;background:#273046;color:#fff;font-size:19px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
     .blue{background:#2563eb;border-color:#93c5fd}
+    .ig-btn{background:#4a1d42;border-color:#f472b6}
     .ip-card{margin:12px 0;padding:14px;border-radius:16px;background:#161b2e;border:2px solid #475569}
     .ip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .ip-msg{margin-top:8px;font-size:13px;font-weight:700;color:#fca5a5;min-height:18px}
     .panel{display:none;margin-top:12px;padding:16px;border-radius:16px;background:#141318;border:2px solid #60a5fa}
     .panel.open{display:block}
     .owner-panel{background:#1c1116;border-color:#fb7185}
+    .ig-panel{background:#1e1222;border-color:#f472b6}
     .step{margin:10px 0;padding:12px;border-radius:12px;background:#191817;border:1px solid #2b2b30}
     .tag{display:inline-block;padding:3px 9px;border-radius:7px;background:#2e343b;font-weight:700;margin-bottom:6px}
     .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
     .darkbtn{background:#1d2747;border:1px solid #93c5fd}
+    .ig-pill{background:#be185d;border:1px solid #f9a8d4}
     .owner-pill{background:#9f1239;border:1px solid #fda4af}
     .lbl{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cbd5e1}
     .inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:15px;font-family:Arial,sans-serif}
@@ -94,6 +97,7 @@
 
     <button class="btn" type="button" onclick="togglePanel('pWelcome')">Welcome</button>
     <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord</a>
+    <button class="btn ig-btn" type="button" onclick="togglePanel('pInstagram')">Instagram</button>
     <button class="btn blue" type="button" onclick="togglePanel('pStore')">Store</button>
     <button class="btn" type="button" onclick="togglePanel('pRules')">Reguli</button>
     <button class="btn" type="button" onclick="togglePanel('pSupport')">Support</button>
@@ -102,6 +106,15 @@
       <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
       <h2 style="margin:4px 0 10px">LAGUNA</h2>
       <p style="margin:0;line-height:1.5">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
+    </div>
+
+    <div id="pInstagram" class="panel ig-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#f9a8d4;font-weight:700">SOCIAL MEDIA</div>
+      <h2 style="margin:4px 0 8px">Instagram LAGUNA SMP</h2>
+      <p style="margin:0 0 10px;color:#fbcfe8;line-height:1.5">Urmărește pagina oficială pentru clipuri, noutăți și anunțuri: <b>@zenny._.133</b></p>
+      <a class="linkbtn ig-pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide Instagram</a>
+      <button class="linkbtn darkbtn" type="button" onclick="copyText('https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk','igCopy')">Copiază link</button>
+      <div id="igCopy" class="msg"></div>
     </div>
 
     <div id="pStore" class="panel">
@@ -236,7 +249,7 @@ function logout() {
 }
 
 function openPanel(id) {
-  var ids = ["pWelcome", "pStore", "pRules", "pSupport", "pOwner"];
+  var ids = ["pWelcome", "pInstagram", "pStore", "pRules", "pSupport", "pOwner"];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (!el) continue;
