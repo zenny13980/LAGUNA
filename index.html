@@ -14,17 +14,14 @@
 .blue{background:#2563eb;border-color:#93c5fd}.dc{background:#1d4ed8;border-color:#fff}.ig{background:#4a1d42;border-color:#f472b6}.tt{background:#090a0f;border-color:#25f4ee;box-shadow:inset 2px 0 0 #fe2c55}
 .card,.panel,.step{margin:10px 0;padding:13px;border-radius:14px;background:#161b2e;border:1px solid #475569}
 .panel{display:none;background:#141318;border:2px solid #60a5fa}.panel.open{display:block}
-.ig-p{background:#1e1222;border-color:#f472b6}.tt-p{background:#090a0f;border-color:#25f4ee}.adm-p{background:#19101a;border-color:#f59e0b}
+.ig-p{background:#1e1222;border-color:#f472b6}.tt-p{background:#090a0f;border-color:#25f4ee}
 .pill{display:inline-block;margin:6px 6px 0 0;padding:9px 13px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:13px}
-.dark{background:#1d2747;border:1px solid #93c5fd}.ig-pill{background:#be185d;border:1px solid #f9a8d4}.tt-pill{background:#11131a;border:1px solid #25f4ee}.warn{background:#b45309;border:1px solid #fcd34d}.ok{background:#15803d;border:1px solid #86efac}.del{background:#991b1b;border:1px solid #fca5a5}
+.dark{background:#1d2747;border:1px solid #93c5fd}.ig-pill{background:#be185d;border:1px solid #f9a8d4}.tt-pill{background:#11131a;border:1px solid #25f4ee}
 .lbl{display:block;margin:9px 0 4px;font-size:12px;font-weight:700;color:#cbd5e1}.inp,.sel,.txt{width:100%;padding:10px 12px;border-radius:11px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:14px;font-family:Arial,sans-serif}.txt{min-height:66px;resize:vertical}
 .tabs{display:flex;gap:8px;margin-bottom:10px}.tab{flex:1;padding:9px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:700;cursor:pointer}.tab.active{background:#2563eb;border-color:#93c5fd}
 .msg,.ip-msg{margin-top:8px;font-size:13px;color:#93c5fd;min-height:16px}.ip-msg{color:#fca5a5;font-weight:700}
-.notice{display:none;margin-bottom:12px;padding:11px 13px;border-radius:12px;background:#2a1f0b;border:1px solid #f59e0b;color:#fde68a;font-weight:700}.notice.show{display:block}
-pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a12;border:1px solid #f59e0b;color:#fef3c7;font-size:12px;white-space:pre-wrap}
 .tkt-item{margin:8px 0;padding:10px;border-radius:10px;background:#0b101b;border:1px solid #334155;font-size:13px;line-height:1.45}
-.tkt-done{border-color:#22c55e;opacity:.85}.chat-box{margin-top:8px;padding:9px;border-radius:9px;background:#111827;border:1px solid #38bdf8}
-.chat-msg{margin:5px 0;padding:6px 8px;border-radius:7px;background:#0b1020;font-size:12px}.foot-link{display:inline-block;margin-top:10px;font-size:12px;color:#fbbf24;text-decoration:none;opacity:.85}
+.chat-box{margin-top:8px;padding:9px;border-radius:9px;background:#111827;border:1px solid #38bdf8}.chat-msg{margin:5px 0;padding:6px 8px;border-radius:7px;background:#0b1020;font-size:12px}
 </style>
 </head>
 <body>
@@ -35,16 +32,14 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
   <label class="lbl" for="accPass">Parolă (min. 4)</label><input id="accPass" class="inp" type="password" placeholder="••••">
   <button id="accBtn" class="btn blue" style="text-align:center" onclick="authSubmit()">Intră în cont</button>
   <div id="accMsg" class="msg"></div>
-  <a class="foot-link" href="#admin" onclick="openAdminDirect(event)">Admin (#admin)</a>
 </div>
 
 <div id="siteScreen" class="box">
-  <div class="top"><b style="font-size:19px">LAGUNA SMP</b><div class="row"><span id="topNick"></span><span id="topRole" class="badge">Jucător</span><button class="exit" onclick="logout()">Ieși</button></div></div>
-  <div id="globalNotice" class="notice"></div>
+  <div class="top"><b style="font-size:19px">LAGUNA SMP</b><div class="row"><span id="topNick"></span><span class="badge">Jucător</span><button class="exit" onclick="logout()">Ieși</button></div></div>
   <div class="row"><h1 style="margin:0;font-size:28px">LAGUNA SITE</h1><svg class="logo" viewBox="0 0 110 40"><rect width="110" height="40" rx="6" fill="#143235"/><text x="55" y="21" text-anchor="middle" fill="#e11d1d" font-family="Impact,sans-serif" font-size="16">LAGUNA</text><text x="55" y="35" text-anchor="middle" fill="#f8fafc" font-family="Impact,sans-serif" font-size="11">SMP</text></svg></div>
 
   <div class="card">
-    <div class="row" style="justify-content:space-between"><div><div style="font-size:11px;color:#94a3b8">IP SERVER</div><b id="ipDisplay" style="font-family:monospace;color:#93c5fd">play.laguna-smp.ro</b></div><button class="pill" style="margin:0" onclick="copyIp()">Copiază IP</button></div>
+    <div class="row" style="justify-content:space-between"><div><div style="font-size:11px;color:#94a3b8">IP SERVER</div><b style="font-family:monospace;color:#93c5fd">play.laguna-smp.ro</b></div><button class="pill" style="margin:0" onclick="copyIp()">Copiază IP</button></div>
     <div id="ipMsg" class="ip-msg"></div>
   </div>
 
@@ -59,7 +54,7 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
   <div id="pWelcome" class="panel"><b>LAGUNA SMP</b><p style="margin:6px 0 0;line-height:1.5">Survival cu shop, arenă CPvP, efecte custom de mace, elytra trails și crate-uri.</p></div>
   <div id="pInstagram" class="panel ig-p"><b>Instagram @zenny._.133</b><br><a class="pill ig-pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide</a><button class="pill dark" onclick="copyText('https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk','igCopy')">Copiază</button><div id="igCopy" class="msg"></div></div>
   <div id="pTikTok" class="panel tt-p"><b>TikTok @laguna.smp</b><br><a class="pill tt-pill" href="https://www.tiktok.com/@laguna.smp" target="_blank" rel="noopener">Deschide</a><button class="pill dark" onclick="copyText('https://www.tiktok.com/@laguna.smp','ttCopy')">Copiază</button><div id="ttCopy" class="msg"></div></div>
-  <div id="pStore" class="panel"><b>Store</b><p style="margin:6px 0">Rankuri, Crate Keys, Cosmetice, Gems/Points/Money — de la 3.99 EUR.</p><div class="step">1. Alegi → 2. @zeeny._.13 → 3. Primesti în joc</div><a class="pill" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a><button class="pill dark" onclick="copyText('zeeny._.13','stCopy')">Copiază nick</button><div id="stCopy" class="msg"></div></div>
+  <div id="pStore" class="panel"><b>Store</b><p style="margin:6px 0">Rankuri, Crate Keys, Cosmetice, Gems/Points/Money — de la 3.99 EUR.</p><div class="step">1. Alegi → 2. @zeeny._.13 → 3. Primești în joc</div><a class="pill" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a><button class="pill dark" onclick="copyText('zeeny._.13','stCopy')">Copiază nick</button><div id="stCopy" class="msg"></div></div>
   <div id="pRules" class="panel"><b>Reguli</b><p style="margin:6px 0 0;color:#cbd5e1">Fără hack-uri, auto-clicker, exploit-uri sau scam. Respectă staff-ul.</p></div>
 
   <div id="pSupport" class="panel">
@@ -72,63 +67,26 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
     </div>
     <div id="myTickets"></div>
   </div>
-
-  <div id="pAdmin" class="panel adm-p">
-    <b style="color:#fbbf24">ADMIN PANEL (#admin)</b>
-    <div class="step">
-      <b>1. TICKETE MEMBRI (<span id="tktCount">0</span>)</b>
-      <div style="font-size:11px;color:#94a3b8;margin-top:4px">Site static: tichetele și chat-ul sunt locale pe acest browser.</div>
-      <div id="admTickets" style="margin-top:6px"></div>
-    </div>
-    <div class="step">
-      <b>2. SERVER &amp; ANUNȚ</b>
-      <label class="lbl" for="admStatus">Status</label><select id="admStatus" class="sel" onchange="saveCfg()"><option value="not_ready">Nu e gata server încă.</option><option value="maintenance">Mentenanță</option><option value="online">Online</option></select>
-      <label class="lbl" for="admIp">IP</label><input id="admIp" class="inp" value="play.laguna-smp.ro" onchange="saveCfg()">
-      <label class="lbl" for="admNotice">Anunț global</label><input id="admNotice" class="inp" placeholder="Ex: Event CPvP">
-      <button class="pill warn" onclick="saveCfg()">Salvează</button><button class="pill dark" onclick="clearNotice()">Șterge anunț</button><button class="pill dark" onclick="copyText(location.href.split('#')[0]+'#admin','admMsg')">Copiază #admin</button>
-    </div>
-    <div class="step">
-      <b>3. SANCȚIUNE STAFF &amp; LOG</b>
-      <input id="modNick" class="inp" style="margin-top:6px" placeholder="Nick jucător">
-      <select id="modType" class="sel" style="margin-top:6px"><option>WARN</option><option>MUTE</option><option>KICK</option><option>BAN</option></select>
-      <input id="modReason" class="inp" style="margin-top:6px" placeholder="Motiv / durată">
-      <button class="pill" onclick="makeCmd()">Generează comandă</button><button class="pill dark" onclick="clearLogs()">Șterge log</button>
-      <pre id="cmdOut"></pre><div id="userList" class="msg"></div><pre id="logOut" style="display:block"></pre><div id="admMsg" class="msg"></div>
-    </div>
-  </div>
-  <a class="foot-link" href="#admin" onclick="openAdminDirect(event)">Admin (#admin)</a>
 </div>
 
 <script>
-var WEBHOOK_URL="",mode="login",users={},currentUser="",cfg={status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs=[],tickets=[],openChatId=0;
+var mode="login",users={},currentUser="",tickets=[],openChatId=0,serverReady=false;
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};cfg=Object.assign(cfg,JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});logs=JSON.parse(localStorage.getItem("laguna_logs")||"[]")||[];tickets=JSON.parse(localStorage.getItem("laguna_tickets")||"[]")||[];currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;currentUser=d.session||"";}}catch(e){}}
-function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_cfg",JSON.stringify(cfg));localStorage.setItem("laguna_logs",JSON.stringify(logs.slice(-15)));localStorage.setItem("laguna_tickets",JSON.stringify(tickets));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,session:currentUser});}catch(e){}}
-function addLog(txt){var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});logs.push("["+t+"] "+txt);logs=logs.slice(-15);save();renderLogs();}
-function renderLogs(){logOut.textContent=logs.length?"AUDIT LOG:\n"+logs.join("\n"):"AUDIT LOG: gol";}
-function clearLogs(){logs=[];save();renderLogs();admMsg.textContent="Log șters.";}
-function sendWebhook(t){if(!WEBHOOK_URL||!window.fetch)return;fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:"**Ticket LAGUNA SMP** | "+t.cat+" | "+t.user+" ("+t.dc+")\n"+t.msg})}).catch(function(){});}
-function submitTicket(){var dc=supDc.value.trim(),tx=supTxt.value.trim();if(dc.length<2||tx.length<4){supMsg.textContent="Completează Discord-ul și mesajul.";return;}var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"}),u=currentUser||"Membru";var item={id:Date.now(),user:u,dc:dc,cat:supCat.value,msg:tx,time:t,done:false,chat:[{by:u,time:t,text:tx}]};tickets.unshift(item);openChatId=item.id;sendWebhook(item);supTxt.value="";supMsg.textContent="Ticket trimis! Poți vorbi în chat-ul lui.";addLog("Ticket nou de la "+u);renderTickets();}
+function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};tickets=JSON.parse(localStorage.getItem("laguna_tickets")||"[]")||[];currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;currentUser=d.session||"";}}catch(e){}}
+function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_tickets",JSON.stringify(tickets));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,session:currentUser});}catch(e){}}
+function submitTicket(){var dc=supDc.value.trim(),tx=supTxt.value.trim();if(dc.length<2||tx.length<4){supMsg.textContent="Completează Discord-ul și mesajul.";return;}var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"}),u=currentUser||"Membru";var item={id:Date.now(),user:u,dc:dc,cat:supCat.value,msg:tx,time:t,chat:[{by:u,time:t,text:tx}]};tickets.unshift(item);openChatId=item.id;save();supTxt.value="";supMsg.textContent="Ticket salvat local.";renderTickets();}
 function toggleChat(id){openChatId=openChatId===id?0:id;renderTickets();}
-function sendReply(id,isAdmin){var inp=document.getElementById((isAdmin?"admR_":"supR_")+id);if(!inp)return;var txt=inp.value.trim();if(!txt)return;var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});for(var i=0;i<tickets.length;i++)if(tickets[i].id===id){tickets[i].chat=tickets[i].chat||[];tickets[i].chat.push({by:isAdmin?"Admin ("+(currentUser||"Staff")+")":(currentUser||"Membru"),time:t,text:txt});}openChatId=id;save();addLog((isAdmin?"Răspuns admin":"Mesaj membru")+" #"+String(id).slice(-4));renderTickets();}
-function toggleTicketDone(id){for(var i=0;i<tickets.length;i++)if(tickets[i].id===id)tickets[i].done=!tickets[i].done;save();renderTickets();}
-function deleteTicket(id){tickets=tickets.filter(function(x){return x.id!==id;});if(openChatId===id)openChatId=0;save();renderTickets();}
-function renderChatHtml(t,isAdmin){var msgs=(t.chat||[]).map(function(m){return '<div class="chat-msg"><b>'+esc(m.by)+'</b> ('+esc(m.time)+'): '+esc(m.text)+'</div>';}).join("");return '<div class="chat-box">'+(msgs||'<div class="msg">Niciun mesaj în chat.</div>')+'<input id="'+(isAdmin?'admR_':'supR_')+t.id+'" class="inp" style="margin-top:6px" placeholder="Scrie mesaj..."><button class="pill '+(isAdmin?'ok':'dark')+'" onclick="sendReply('+t.id+','+(isAdmin?'true':'false')+')">Trimite</button></div>';}
-function renderTickets(){tktCount.textContent=tickets.length;admTickets.innerHTML=tickets.length?tickets.map(function(t){return '<div class="tkt-item'+(t.done?' tkt-done':'')+'"><b>#'+String(t.id).slice(-4)+' · '+esc(t.cat)+'</b> ('+esc(t.time)+')<br>De la: <b>'+esc(t.user)+'</b> | Discord: <b>'+esc(t.dc)+'</b><br>'+esc(t.msg)+'<br><button class="pill ok" onclick="toggleTicketDone('+t.id+')">'+(t.done?'Redeschide':'Rezolvat')+'</button><button class="pill" onclick="toggleChat('+t.id+')">Chat ('+(t.chat?t.chat.length:0)+')</button><button class="pill del" onclick="deleteTicket('+t.id+')">Șterge</button>'+(openChatId===t.id?renderChatHtml(t,true):'')+'</div>';}).join(""):'<div class="msg">Niciun ticket încă.</div>';var mine=tickets.filter(function(x){return x.user===currentUser;});myTickets.innerHTML=mine.length?'<b>Ticketele tale:</b>'+mine.map(function(t){return '<div class="tkt-item'+(t.done?' tkt-done':'')+'"><b>'+esc(t.cat)+'</b> — '+(t.done?'✅ Rezolvat':'⏳ Deschis')+'<br>'+esc(t.msg)+'<br><button class="pill" onclick="toggleChat('+t.id+')">Chat ('+(t.chat?t.chat.length:0)+')</button>'+(openChatId===t.id?renderChatHtml(t,false):'')+'</div>';}).join(""):'';}
-function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");renderLogs();renderTickets();}
-function saveCfg(){cfg={status:admStatus.value,ip:(admIp.value||"play.laguna-smp.ro").trim(),notice:(admNotice.value||"").trim()};save();applyCfg();addLog("Cfg -> "+cfg.status);admMsg.textContent="Salvat.";}
-function clearNotice(){admNotice.value="";saveCfg();}
-function openAdminDirect(e){if(e)e.preventDefault();if(!currentUser){currentUser="Admin";save();}location.hash="#admin";render();openPanel("pAdmin");}
-function render(){var isAdm=location.hash==="#admin";authScreen.style.display=(currentUser||isAdm)?"none":"block";siteScreen.style.display=(currentUser||isAdm)?"block":"none";if(!(currentUser||isAdm))return;topNick.textContent=currentUser||"Admin";applyCfg();if(isAdm)openPanel("pAdmin");}
+function sendReply(id){var inp=document.getElementById("supR_"+id);if(!inp)return;var txt=inp.value.trim();if(!txt)return;var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});for(var i=0;i<tickets.length;i++)if(tickets[i].id===id){tickets[i].chat=tickets[i].chat||[];tickets[i].chat.push({by:currentUser||"Membru",time:t,text:txt});}openChatId=id;save();renderTickets();}
+function renderChatHtml(t){var msgs=(t.chat||[]).map(function(m){return '<div class="chat-msg"><b>'+esc(m.by)+'</b> ('+esc(m.time)+'): '+esc(m.text)+'</div>';}).join("");return '<div class="chat-box">'+(msgs||'<div class="msg">Niciun mesaj în chat.</div>')+'<input id="supR_'+t.id+'" class="inp" style="margin-top:6px" placeholder="Scrie mesaj..."><button class="pill dark" onclick="sendReply('+t.id+')">Trimite</button></div>';}
+function renderTickets(){var mine=tickets.filter(function(x){return x.user===currentUser;});myTickets.innerHTML=mine.length?'<b>Ticketele tale:</b>'+mine.map(function(t){return '<div class="tkt-item"><b>'+esc(t.cat)+'</b> ('+esc(t.time)+')<br>'+esc(t.msg)+'<br><button class="pill" onclick="toggleChat('+t.id+')">Chat ('+(t.chat?t.chat.length:0)+')</button>'+(openChatId===t.id?renderChatHtml(t):'')+'</div>';}).join(""):""}
+function render(){authScreen.style.display=currentUser?"none":"block";siteScreen.style.display=currentUser?"block":"none";if(!currentUser)return;topNick.textContent=currentUser;renderTickets();}
 function setMode(m){mode=m;tLogin.className="tab"+(m==="login"?" active":"");tReg.className="tab"+(m==="reg"?" active":"");accBtn.textContent=m==="reg"?"Creează cont":"Intră în cont";accMsg.textContent="";}
 function authSubmit(){var raw=accUser.value.trim(),k=raw.toLowerCase(),p=accPass.value;if(k.length<2||p.length<4){accMsg.textContent="User min 2, parolă min 4.";return;}if(mode==="login"&&users[k]&&users[k]!==p){accMsg.textContent="Parolă greșită.";return;}users[k]=p;currentUser=raw;save();accPass.value="";render();}
-function logout(){currentUser="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);save();render();}
-function openPanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pSupport","pAdmin"].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.toggle("open",x===id);});topRole.textContent=id==="pAdmin"?"Admin":"Jucător";}
-function togglePanel(id){var el=document.getElementById(id);openPanel(el&&el.classList.contains("open")?"":id);}
-function copyIp(){ipMsg.textContent=cfg.status==="not_ready"?"Nu e gata server încă.":cfg.status==="maintenance"?"Server în mentenanță.":"";if(cfg.status==="online")copyText(cfg.ip,"ipMsg");}
-function makeCmd(){var n=modNick.value.trim();if(!n){admMsg.textContent="Introdu nick.";return;}var cmd="/"+modType.value.toLowerCase()+" "+n+" "+(modReason.value||"Regulament").trim();cmdOut.textContent=cmd;cmdOut.style.display="block";addLog(cmd);copyText(cmd,"admMsg");}
+function logout(){currentUser="";save();render();}
+function togglePanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pSupport"].forEach(function(x){var el=document.getElementById(x);if(!el)return;if(x===id)el.classList.toggle("open");else el.classList.remove("open");});}
+function copyIp(){if(!serverReady){ipMsg.textContent="Nu e gata server încă.";return;}copyText("play.laguna-smp.ro","ipMsg");}
 function copyText(t,id){var o=document.getElementById(id);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){if(o)o.textContent="Copiat: "+t;},function(){if(o)o.textContent=t;});else if(o)o.textContent=t;}
-window.addEventListener("hashchange",render);load();render();
+load();render();
 </script>
 </body>
 </html>
