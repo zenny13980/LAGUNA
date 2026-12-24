@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAGUNA SITE</title>
-<style>
-body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sans-serif}
-.box{max-width:560px;margin:0 auto;background:#121a33;border:2px solid #334155;border-radius:24px;padding:20px}
-.btn{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:16px 18px;border-radius:18px;border:2px solid #64748b;background:#273046;color:#fff;font-size:20px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
-.blue{background:#2563eb;border-color:#93c5fd}
-.card{margin-top:14px;padding:16px;border-radius:18px;background:#141318;border:2px solid #3f3f46}
-.panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
-.step{margin:10px 0;padding:12px;border-radius:14px;background:#191817;border:1px solid #2b2b30}
-.tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2e343b;font-weight:700;margin-bottom:6px}
-.linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
-.darkbtn{background:#1d2747;border:1px solid #93c5fd}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LAGUNA SITE</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sans-serif}
+    .box{max-width:560px;margin:0 auto;background:#121a33;border:2px solid #334155;border-radius:24px;padding:20px}
+    .btn{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:16px 18px;border-radius:18px;border:2px solid #64748b;background:#273046;color:#fff;font-size:20px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+    .blue{background:#2563eb;border-color:#93c5fd}
+    .card{margin-top:14px;padding:16px;border-radius:18px;background:#141318;border:2px solid #3f3f46}
+    .panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
+    .step{margin:10px 0;padding:12px;border-radius:14px;background:#191817;border:1px solid #2b2b30}
+    .tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2e343b;font-weight:700;margin-bottom:6px}
+    .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+    .darkbtn{background:#1d2747;border:1px solid #93c5fd}
+    .lbl{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cbd5e1}
+    .inp,.txt{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:14px;font-family:Arial,sans-serif}
+    .txt{min-height:76px;resize:vertical}
+    pre{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#070a12;border:1px solid #60a5fa;color:#dbeafe;font-size:13px;white-space:pre-wrap}
+  </style>
 </head>
 <body>
 <div class="box">
@@ -54,7 +59,7 @@ body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sa
     </div>
 
     <a class="linkbtn" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
-    <button class="linkbtn darkbtn" type="button" onclick="copyContact()">Copiază zeeny._.13</button>
+    <button class="linkbtn darkbtn" type="button" onclick="copyText('zeeny._.13','copyInfo','Copiat: zeeny._.13')">Copiază zeeny._.13</button>
     <a class="linkbtn darkbtn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Ticket Support</a>
     <div id="copyInfo" style="margin-top:8px;color:#93c5fd;font-size:13px"></div>
   </div>
@@ -69,6 +74,36 @@ body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sa
     <p style="margin:0;color:#cbd5e1;line-height:1.5">Ticket: <a style="color:#7dd3fc" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">discord.gg/3ctxtcHE4</a> · Plăți: <b>zeeny._.13</b></p>
   </div>
 
+  <div id="pStaff" class="panel">
+    <h2 style="margin:0 0 6px">Aplicație Staff LAGUNA (Mod privat)</h2>
+    <p style="margin:0 0 10px;color:#cbd5e1;font-size:14px;line-height:1.45">Deschis prin <code>#staff</code>. Nu se oferă grad pe încredere fără probă.</p>
+
+    <label class="lbl" for="stNick">1. Nickname Minecraft &amp; Vârstă</label>
+    <input id="stNick" class="inp" type="text" placeholder="Ex: AlexMC / 16 ani">
+
+    <label class="lbl" for="stDc">2. Tag Discord &amp; Ore disponibile / zi</label>
+    <input id="stDc" class="inp" type="text" placeholder="Ex: alex_dc / 2-3 ore">
+
+    <label class="lbl" for="stExp">3. Ai mai fost staff? Ce comenzi de moderare cunoști?</label>
+    <textarea id="stExp" class="txt" placeholder="Experiență anterioară, mute, kick, ban, inspect..."></textarea>
+
+    <label class="lbl" for="stFriend">4. Un prieten îți cere să treci cu vederea un hack. Ce faci?</label>
+    <textarea id="stFriend" class="txt" placeholder="Explică pas cu pas..."></textarea>
+
+    <label class="lbl" for="stChat">5. Ceartă pe chat: unul înjură, celălalt face spam. Cum intervii?</label>
+    <textarea id="stChat" class="txt" placeholder="Ordinea sancțiunilor și calmarea chat-ului..."></textarea>
+
+    <label class="lbl" for="stTicket">6. Cineva deschide ticket că n-a primit un rank cumpărat. Cum îl ajuți?</label>
+    <textarea id="stTicket" class="txt" placeholder="Ce verifici și cui predai cazul (zeeny._.13 / support)..."></textarea>
+
+    <button class="linkbtn" type="button" onclick="buildStaffApp()">Generează &amp; Copiază aplicația</button>
+    <a class="linkbtn darkbtn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Trimite în Ticket</a>
+    <button class="linkbtn darkbtn" type="button" onclick="copyText('zeeny._.13','staffInfo','Copiat: zeeny._.13')">Copiază zeeny._.13</button>
+
+    <pre id="staffOut"></pre>
+    <div id="staffInfo" style="margin-top:8px;color:#93c5fd;font-size:13px"></div>
+  </div>
+
   <div class="card">
     <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
     <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
@@ -77,19 +112,53 @@ body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sa
 </div>
 <script>
 function showBox(id){
-  ["pStore","pRules","pSupport"].forEach(function(k){
+  ["pStore","pRules","pSupport","pStaff"].forEach(function(k){
     var el=document.getElementById(k);
     if(!el)return;
     el.style.display=(k===id&&el.style.display!=="block")?"block":"none";
   });
 }
-function copyContact(){
-  var info=document.getElementById("copyInfo");
+function copyText(text,outId,okMsg){
+  var info=document.getElementById(outId);
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText("zeeny._.13").then(function(){
-      info.textContent="Copiat: zeeny._.13";
-    },function(){info.textContent="zeeny._.13";});
-  }else{info.textContent="zeeny._.13";}
+    navigator.clipboard.writeText(text).then(function(){
+      if(info)info.textContent=okMsg;
+    },function(){if(info)info.textContent=text;});
+  }else if(info){info.textContent=text;}
+}
+function buildStaffApp(){
+  var nick=document.getElementById("stNick").value.trim();
+  var dc=document.getElementById("stDc").value.trim();
+  var exp=document.getElementById("stExp").value.trim();
+  var friend=document.getElementById("stFriend").value.trim();
+  var chat=document.getElementById("stChat").value.trim();
+  var ticket=document.getElementById("stTicket").value.trim();
+  var info=document.getElementById("staffInfo");
+
+  if(!nick||!dc||!exp||!friend||!chat||!ticket){
+    info.textContent="Completează toate cele 6 câmpuri înainte de a genera.";
+    return;
+  }
+
+  var msg=[
+    "APLICAȚIE STAFF — LAGUNA",
+    "1. Nick / Vârstă: "+nick,
+    "2. Discord / Ore: "+dc,
+    "3. Experiență & comenzi: "+exp,
+    "4. Prieten cu hack: "+friend,
+    "5. Ceartă / spam pe chat: "+chat,
+    "6. Ticket rank lipsă: "+ticket,
+    "Contact: zeeny._.13"
+  ].join("\n");
+
+  var out=document.getElementById("staffOut");
+  out.textContent=msg;
+  out.style.display="block";
+  copyText(msg,"staffInfo","Aplicația a fost copiată. Trimite-o în Ticket sau la zeeny._.13.");
+}
+if(window.location.hash==="#staff"){
+  var st=document.getElementById("pStaff");
+  if(st)st.style.display="block";
 }
 </script>
 </body>
