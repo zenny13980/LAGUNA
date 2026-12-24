@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>LAGUNA SITE</title>
+  <title>LAGUNA.RO</title>
   <style>
     *{box-sizing:border-box}
     body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sans-serif}
@@ -28,10 +28,12 @@
     .panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
     .panel.open{display:block}
     .welcome-panel{background:#141318;border-color:#3f3f46}
+    .owner-panel{background:#1c1116;border-color:#f43f5e}
     .step{margin:10px 0;padding:12px;border-radius:14px;background:#191817;border:1px solid #2b2b30}
     .tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2e343b;font-weight:700;margin-bottom:6px}
     .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
     .darkbtn{background:#1d2747;border:1px solid #93c5fd}
+    .owner-pill{background:#9f1239;border:1px solid #fda4af}
     .lbl{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cbd5e1}
     .inp,.txt{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:15px;font-family:Arial,sans-serif}
     .txt{min-height:74px;resize:vertical}
@@ -51,12 +53,12 @@
 
   <div id="authScreen" class="auth-box">
     <div class="title-row">
-      <h1 style="margin:0;font-size:28px">LAGUNA SITE</h1>
-      <svg class="site-logo" viewBox="0 0 140 52" role="img" aria-label="LAGUNA SMP logo">
+      <h1 style="margin:0;font-size:28px">LAGUNA.RO</h1>
+      <svg class="site-logo" viewBox="0 0 140 52" role="img" aria-label="LAGUNA.RO logo">
         <rect width="140" height="52" rx="6" fill="#143235"/>
         <text x="70" y="25" text-anchor="middle" fill="#e11d1d" stroke="#3b0707" stroke-width="1.2" font-family="Impact,Arial Black,sans-serif" font-size="21" letter-spacing="1">LAGUNA</text>
         <rect x="34" y="29" width="72" height="17" rx="3" fill="#0d2326"/>
-        <text x="70" y="42" text-anchor="middle" fill="#f8fafc" font-family="Impact,Arial Black,sans-serif" font-size="13" letter-spacing="2">SMP</text>
+        <text x="70" y="42" text-anchor="middle" fill="#f8fafc" font-family="Impact,Arial Black,sans-serif" font-size="13" letter-spacing="2">.RO</text>
       </svg>
     </div>
     <p style="margin:0 0 14px;color:#cbd5e1;font-size:14px">Register sau Login.</p>
@@ -86,23 +88,23 @@
   <div id="siteScreen" class="box">
     <div class="topbar">
       <div class="brand">
-        <img class="logo" src="logo-laguna.png" alt="LAGUNA SMP" onerror="this.style.display='none'">
-        <span class="brand-title">LAGUNA SMP</span>
+        <img class="logo" src="logo-laguna.png" alt="LAGUNA.RO" onerror="this.style.display='none'">
+        <span class="brand-title">LAGUNA.RO</span>
       </div>
       <div class="user-area">
         <span id="topNick" class="nick"></span>
-        <span class="role-badge">Jucător</span>
+        <span id="topRole" class="role-badge">Jucător</span>
         <button id="logoutBtn" class="exit-btn" type="button" onclick="doSignOut()">⇥ Ieși</button>
       </div>
     </div>
 
     <div class="title-row">
-      <h1 style="margin:0;font-size:32px">LAGUNA SITE</h1>
-      <svg class="site-logo" viewBox="0 0 140 52" role="img" aria-label="LAGUNA SMP logo">
+      <h1 style="margin:0;font-size:32px">LAGUNA.RO</h1>
+      <svg class="site-logo" viewBox="0 0 140 52" role="img" aria-label="LAGUNA.RO logo">
         <rect width="140" height="52" rx="6" fill="#143235"/>
         <text x="70" y="25" text-anchor="middle" fill="#e11d1d" stroke="#3b0707" stroke-width="1.2" font-family="Impact,Arial Black,sans-serif" font-size="21" letter-spacing="1">LAGUNA</text>
         <rect x="34" y="29" width="72" height="17" rx="3" fill="#0d2326"/>
-        <text x="70" y="42" text-anchor="middle" fill="#f8fafc" font-family="Impact,Arial Black,sans-serif" font-size="13" letter-spacing="2">SMP</text>
+        <text x="70" y="42" text-anchor="middle" fill="#f8fafc" font-family="Impact,Arial Black,sans-serif" font-size="13" letter-spacing="2">.RO</text>
       </svg>
     </div>
     <p style="margin:0 0 10px;color:#cbd5e1">Alege o opțiune:</p>
@@ -110,13 +112,13 @@
     <div class="ip-card">
       <div style="font-size:12px;letter-spacing:1.5px;color:#94a3b8;font-weight:700">IP SERVER</div>
       <div class="ip-row">
-        <span class="ip-code">play.laguna-smp.ro</span>
+        <span id="ipText" class="ip-code">play.laguna.ro</span>
         <button class="linkbtn" style="margin:0" type="button" onclick="copyServerIp()">Copiază IP</button>
       </div>
       <div id="ipMsg" class="ip-msg"></div>
     </div>
 
-    <button id="btnWelcome" class="btn" type="button" onclick="showPanel('pWelcome')">Welcome — Bun venit pe LAGUNA</button>
+    <button id="btnWelcome" class="btn" type="button" onclick="showPanel('pWelcome')">Welcome — Bun venit pe LAGUNA.RO</button>
     <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord — Join the community</a>
     <button id="btnStore" class="btn blue" type="button" onclick="showPanel('pStore')">Store — Meniu magazin</button>
     <button id="btnRules" class="btn" type="button" onclick="showPanel('pRules')">Reguli</button>
@@ -124,7 +126,7 @@
 
     <div id="pWelcome" class="panel welcome-panel">
       <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
-      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
+      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA.RO</h2>
       <p style="margin:0;color:#e4e4e7;line-height:1.55">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
     </div>
 
@@ -145,7 +147,7 @@
     </div>
 
     <div id="pRules" class="panel">
-      <h2 style="margin:0 0 8px">Reguli LAGUNA</h2>
+      <h2 style="margin:0 0 8px">Reguli LAGUNA.RO</h2>
       <p style="margin:0;color:#cbd5e1;line-height:1.5">Fără hack-uri, auto-clicker sau exploit-uri. Respectă staff-ul și jucătorii. Fără scam la trade-uri.</p>
     </div>
 
@@ -154,8 +156,34 @@
       <p style="margin:0;color:#cbd5e1;line-height:1.5">Ticket: <a style="color:#7dd3fc" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">discord.gg/3ctxtcHE4</a> · Plăți: <b>zeeny._.13</b></p>
     </div>
 
+    <div id="pOwner" class="panel owner-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#fda4af;font-weight:700">MENIU PRIVAT (#owner)</div>
+      <h2 style="margin:4px 0 8px;font-size:26px">Panou Owner LAGUNA.RO</h2>
+      <p style="margin:0 0 12px;color:#fecdd3;font-size:13px;line-height:1.45">Vizibil doar pe link-ul cu <code>#owner</code> (notă: pe site static nu e criptare reală, dar e ascuns din meniul jucătorilor).</p>
+
+      <div id="ownerGate">
+        <label class="lbl" for="ownerPin">Cod Owner</label>
+        <input id="ownerPin" class="inp" type="password" placeholder="Ex: LAGUNA-OWNER">
+        <button class="linkbtn owner-pill" type="button" onclick="unlockOwner()">Deblochează panoul</button>
+        <div id="ownerGateMsg" style="margin-top:8px;color:#fda4af;font-size:13px"></div>
+      </div>
+
+      <div id="ownerTools" style="display:none">
+        <div class="step">
+          <div><b>Status IP actual:</b> <span id="ownerStatusLabel">Nu e gata server încă.</span></div>
+          <button class="linkbtn owner-pill" type="button" onclick="toggleServerStatus()">Schimbă status IP</button>
+          <button class="linkbtn darkbtn" type="button" onclick="showPanel('pStaff')">Deschide #staff</button>
+        </div>
+        <div class="step">
+          <div><b>Link direct Owner:</b></div>
+          <button class="linkbtn darkbtn" type="button" onclick="copyOwnerLink()">Copiază link #owner</button>
+          <div id="ownerInfo" style="margin-top:8px;color:#fda4af;font-size:13px"></div>
+        </div>
+      </div>
+    </div>
+
     <div id="pStaff" class="panel">
-      <h2 style="margin:0 0 6px">Aplicație Staff LAGUNA</h2>
+      <h2 style="margin:0 0 6px">Aplicație Staff LAGUNA.RO</h2>
       <label class="lbl" for="stNick">1. Nickname &amp; Vârstă</label>
       <input id="stNick" class="inp" type="text">
       <label class="lbl" for="stDc">2. Discord &amp; Ore / zi</label>
@@ -178,6 +206,9 @@
 window.__authMode = "login";
 window.__users = {};
 window.__currentUser = "";
+window.__ownerUnlocked = false;
+window.__serverReady = false;
+var OWNER_PIN = "LAGUNA-OWNER";
 
 function readStorage() {
   var data = { users: {}, session: "" };
@@ -222,6 +253,15 @@ function writeStorage(users, session) {
   } catch (e) {}
 }
 
+function syncHashPanels() {
+  if (!window.__currentUser) return;
+  if (location.hash === "#owner") {
+    showPanel("pOwner", true);
+  } else if (location.hash === "#staff") {
+    showPanel("pStaff", true);
+  }
+}
+
 function renderAuthState() {
   var auth = document.getElementById("authScreen");
   var site = document.getElementById("siteScreen");
@@ -229,9 +269,8 @@ function renderAuthState() {
     auth.style.display = "none";
     site.style.display = "block";
     document.getElementById("topNick").textContent = window.__currentUser;
-    if (location.hash === "#staff") {
-      document.getElementById("pStaff").classList.add("open");
-    }
+    document.getElementById("topRole").textContent = window.__ownerUnlocked ? "Owner" : "Jucător";
+    syncHashPanels();
   } else {
     site.style.display = "none";
     auth.style.display = "block";
@@ -273,25 +312,61 @@ function doLoginOrReg() {
 
 function doSignOut() {
   window.__currentUser = "";
+  window.__ownerUnlocked = false;
   writeStorage(window.__users, "");
   document.getElementById("accPass").value = "";
   document.getElementById("accMsg").textContent = "Ai ieșit din cont.";
   renderAuthState();
 }
 
-function showPanel(id) {
-  var panels = ["pWelcome", "pStore", "pRules", "pSupport", "pStaff"];
+function showPanel(id, forceOpen) {
+  var panels = ["pWelcome", "pStore", "pRules", "pSupport", "pOwner", "pStaff"];
   for (var i = 0; i < panels.length; i++) {
     var el = document.getElementById(panels[i]);
     if (!el) continue;
-    if (panels[i] === id) el.classList.toggle("open");
-    else el.classList.remove("open");
+    if (panels[i] === id) {
+      if (forceOpen) el.classList.add("open");
+      else el.classList.toggle("open");
+    } else {
+      el.classList.remove("open");
+    }
   }
+}
+
+function unlockOwner() {
+  var pin = (document.getElementById("ownerPin").value || "").trim();
+  var msg = document.getElementById("ownerGateMsg");
+  if (pin === OWNER_PIN) {
+    window.__ownerUnlocked = true;
+    document.getElementById("ownerGate").style.display = "none";
+    document.getElementById("ownerTools").style.display = "block";
+    document.getElementById("topRole").textContent = "Owner";
+    msg.textContent = "";
+  } else {
+    msg.textContent = "Cod greșit.";
+  }
+}
+
+function toggleServerStatus() {
+  window.__serverReady = !window.__serverReady;
+  document.getElementById("ownerStatusLabel").textContent = window.__serverReady
+    ? "Online / Pregătit"
+    : "Nu e gata server încă.";
+}
+
+function copyOwnerLink() {
+  var base = location.href.split("#")[0];
+  copyText(base + "#owner", "ownerInfo");
 }
 
 function copyServerIp() {
   var el = document.getElementById("ipMsg");
-  if (el) el.textContent = "Nu e gata server încă.";
+  if (!el) return;
+  if (!window.__serverReady) {
+    el.textContent = "Nu e gata server încă.";
+    return;
+  }
+  copyText("play.laguna.ro", "ipMsg");
 }
 
 function copyText(txt, targetId) {
@@ -314,27 +389,7 @@ function makeStaff() {
     return;
   }
   var txt = [
-    "APLICAȚIE STAFF — LAGUNA",
+    "APLICAȚIE STAFF — LAGUNA.RO",
     "1. Nick / Vârstă: " + g("stNick"),
     "2. Discord / Ore: " + g("stDc"),
-    "3. Experiență & comenzi: " + g("stExp"),
-    "4. Prieten cu hack: " + g("stFriend"),
-    "5. Ceartă / spam pe chat: " + g("stChat"),
-    "6. Ticket rank lipsă: " + g("stTicket"),
-    "Contact: zeeny._.13"
-  ].join("\n");
-  var pre = document.getElementById("staffOut");
-  pre.textContent = txt;
-  pre.style.display = "block";
-  copyText(txt, "staffInfo");
-}
-
-(function initSession() {
-  var saved = readStorage();
-  window.__users = saved.users || {};
-  window.__currentUser = saved.session || "";
-  renderAuthState();
-})();
-</script>
-</body>
-</html>
+   
