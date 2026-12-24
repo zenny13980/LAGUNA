@@ -2,92 +2,84 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LAGUNA SITE</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 14px;
-      background-color: #0b1020;
-      color: #eef2ff;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    }
-    .wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      background-color: #121a33;
-      border: 2px solid #334155;
-      border-radius: 26px;
-      padding: 24px 18px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 36px;
-      letter-spacing: 0.04em;
-      line-height: 1.05;
-    }
-    .sub {
-      margin: 0 0 18px;
-      color: #cbd5e1;
-      font-size: 18px;
-    }
-    .stack {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .big-btn {
-      display: block;
-      width: 100%;
-      padding: 18px 20px;
-      border-radius: 24px;
-      border: 2px solid #64748b;
-      background-color: #273046;
-      color: #ffffff;
-      text-decoration: none;
-      text-align: left;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.25;
-      cursor: pointer;
-    }
-    .big-btn.store {
-      background-color: #2563eb;
-      border-color: #93c5fd;
-    }
-    .big-btn.support {
-      background-color: #1d3547;
-      border-color: #7dd3fc;
-    }
-    .card {
-      background-color: #141318;
-      border: 2px solid #3f3f46;
-      border-radius: 22px;
-      padding: 22px 18px;
-    }
-    .kicker {
-      margin: 0 0 6px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #94a3b8;
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 28px;
-      line-height: 1.1;
-    }
-    .card p {
-      margin: 0;
-      color: #e4e4e7;
-      font-size: 17px;
-      line-height: 1.5;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:14px;background:#0b1020;color:#eef2ff;font-family:system-ui,Arial,sans-serif}
+    .wrap{max-width:560px;margin:0 auto;background:#121a33;border:2px solid #334155;border-radius:26px;padding:22px 16px}
+    h1{margin:0 0 6px;font-size:34px}
+    .sub{margin:0 0 16px;color:#cbd5e1;font-size:17px}
+    .stack{display:grid;gap:10px;margin-bottom:16px}
+    .btn{display:block;width:100%;padding:16px 18px;border-radius:20px;border:2px solid #64748b;background:#273046;color:#fff;text-decoration:none;text-align:left;font-size:20px;font-weight:700;cursor:pointer}
+    .btn.store{background:#2563eb;border-color:#93c5fd}
+    .btn.support{background:#1d3547;border-color:#7dd3fc}
+    .card,.panel{background:#141318;border:2px solid #3f3f46;border-radius:20px;padding:18px;margin-bottom:14px}
+    .panel{display:none;background:#0f172a;border-color:#60a5fa}
+    .panel.open{display:block}
+    .row{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin-bottom:8px;background:#141318;border:1px solid #334155;border-radius:12px;font-weight:700}
+    .box{margin-top:12px;padding:14px;border-radius:14px;background:#141b34;border:1px solid #60a5fa;text-align:center}
+    .pill{display:inline-block;margin:4px;padding:10px 14px;border-radius:999px;border:1px solid #93c5fd;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;font-size:14px;cursor:pointer}
+    .pill.alt{background:#1d2747}
+    .st{margin-top:8px;color:#93c5fd;font-size:13px;min-height:1.2em}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>LAGUNA SITE</h1>
+    <p class="sub">Alege o opțiune:</p>
+    <div class="stack">
+      <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">Discord — Join the community</a>
+      <button class="btn store" type="button" onclick="toggle('store')">Store — Meniu magazin</button>
+      <button class="btn" type="button" onclick="toggle('rules')">Reguli</button>
+      <button class="btn support" type="button" onclick="toggle('support')">Support</button>
+    </div>
 
-    /* Meniu Store integrat */
-    .store-menu {
-      display: none;
-      background-color: #0f172a;
-      border: 2px solid #
+    <section id="store" class="panel">
+      <h3>Meniu Store</h3>
+      <div class="row"><span>👑 Rankuri</span><span>de la 4.99 EUR</span></div>
+      <div class="row"><span>🔑 Crate Keys</span><span>de la 4.99 EUR</span></div>
+      <div class="row"><span>✨ Cosmetice</span><span>de la 3.99 EUR</span></div>
+      <div class="row"><span>💎 Gems / 🪙 Points / 💰 Money</span><span>de la 3.99 EUR</span></div>
+      <div class="box">
+        <p style="margin:0 0 10px">Dacă vreți să cumpărați, trimiteți mesaj lui <b>zeeny._.13</b> pe Discord.</p>
+        <a class="pill" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener noreferrer">Deschide Store</a>
+        <button class="pill alt" type="button" onclick="copyNick()">Copiază zeeny._.13</button>
+        <a class="pill alt" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">Ticket Support</a>
+        <div id="st" class="st"></div>
+      </div>
+    </section>
+
+    <section id="rules" class="panel">
+      <h3>Reguli LAGUNA</h3>
+      <p style="margin:0;color:#cbd5e1;line-height:1.6">Fără hack-uri sau exploit-uri. Respectă staff-ul și jucătorii. Fără scam la trade-uri.</p>
+    </section>
+
+    <section id="support" class="panel">
+      <h3>Support</h3>
+      <p style="margin:0;color:#cbd5e1;line-height:1.6">Ticket: <a style="color:#7dd3fc" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer">discord.gg/3ctxtcHE4</a> · Plăți: <b>zeeny._.13</b></p>
+    </section>
+
+    <section class="card">
+      <div style="font-size:12px;letter-spacing:.14em;color:#94a3b8;font-weight:800">BUN VENIT LA</div>
+      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
+      <p style="margin:0;color:#e4e4e7;line-height:1.5">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
+    </section>
+  </div>
+  <script>
+    function toggle(id){
+      ["store","rules","support"].forEach(function(k){
+        var el=document.getElementById(k);
+        if(k===id) el.classList.toggle("open");
+        else el.classList.remove("open");
+      });
+    }
+    function copyNick(){
+      var st=document.getElementById("st");
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText("zeeny._.13").then(function(){st.textContent="Copiat: zeeny._.13";},function(){st.textContent="zeeny._.13";});
+      }
+    }
+  </script>
+</body>
+</html>
