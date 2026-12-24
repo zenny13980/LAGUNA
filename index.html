@@ -6,98 +6,160 @@
   <title>LAGUNA SMP</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;padding:16px;background:#090605;color:#f8fafc;font-family:system-ui,-apple-system,Arial,sans-serif}
-    .wrap{max-width:680px;margin:0 auto}
-    .hero{background:radial-gradient(circle at top left,rgba(245,189,56,.18),transparent 55%),#120804;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;margin-bottom:14px}
-    .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(245,189,56,.15);color:#f5bd38;font-size:12px;font-weight:700;letter-spacing:.04em}
-    h1{margin:10px 0 6px;font-size:30px;line-height:1.15}
-    p{margin:0;color:#cbd5e1;font-size:15px;line-height:1.5}
-    .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
-    .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
-    .cta-ghost{background:#0b0908;color:#f8fafc;border:1px solid rgba(255,255,255,.18)}
-    .card,.panel,.auth{background:#111827;border:1px solid #334155;border-radius:16px;padding:16px;margin:10px 0}
-    .auth{max-width:440px;margin:28px auto}
+    html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:#f3f4f6;background:#7c7d7f}
+    body{
+      position:relative;
+      padding:26px 18px 44px;
+      background:
+        radial-gradient(circle at 76% 24%,rgba(255,255,255,.26),transparent 42%),
+        radial-gradient(circle at 18% 82%,rgba(0,0,0,.22),transparent 48%),
+        repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),
+        linear-gradient(180deg,#9b9c9e 0%,#838486 48%,#6d6e70 100%);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;inset:0;pointer-events:none;opacity:.22;
+      background-image:
+        radial-gradient(rgba(0,0,0,.35) 1px,transparent 0),
+        radial-gradient(rgba(255,255,255,.35) 1px,transparent 0);
+      background-size:28px 28px;
+      background-position:0 0,14px 14px;
+    }
+    .glyph-bg{
+      position:fixed;inset:0;pointer-events:none;opacity:.16;
+      display:flex;justify-content:space-between;align-items:stretch;
+    }
+    .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto}
+    .top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-family:system-ui,-apple-system,sans-serif;font-size:12px}
+    .mini-btn{padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,22,.45);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+    .emblem{
+      width:116px;height:116px;margin:18px auto 26px;
+      display:grid;place-items:center;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,.32));
+    }
+    .stack{display:flex;flex-direction:column;gap:14px}
+    .mbtn{
+      width:100%;min-height:60px;padding:14px 18px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.45);
+      background:linear-gradient(180deg,rgba(198,199,201,.78) 0%,rgba(146,147,149,.78) 55%,rgba(116,117,119,.86) 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px rgba(0,0,0,.28);
+      color:#f8fafc;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+      cursor:pointer;transition:transform .12s ease,filter .12s ease;
+    }
+    .mbtn:hover{filter:brightness(1.06)}
+    .mbtn:active{transform:translateY(1px)}
+    .panel{
+      display:none;margin-top:12px;padding:16px;border-radius:12px;
+      background:rgba(24,24,26,.78);border:1px solid rgba(255,255,255,.28);
+      backdrop-filter:blur(6px);font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;
+    }
+    .panel.open{display:block}
+    .socials{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:34px}
+    .socials a{color:#f5f5f5;opacity:.92;transition:transform .15s ease,opacity .15s ease}
+    .socials a:hover{transform:scale(1.08);opacity:1}
+    .auth{
+      margin:28px auto;padding:22px;border-radius:16px;
+      background:rgba(26,26,28,.82);border:1px solid rgba(255,255,255,.28);
+      backdrop-filter:blur(8px);font-family:system-ui,-apple-system,sans-serif;
+    }
     .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-    .mode-btn{padding:10px;border-radius:10px;border:1px solid #334155;background:#090d16;color:#cbd5e1;font-weight:700;font-size:14px;cursor:pointer}
-    .mode-btn.active{background:rgba(245,189,56,.16);border-color:#f5bd38;color:#fde68a}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .btn{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid #334155;background:#1f2937;color:#fff;font-size:16px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
-    .btn.dc{background:#5865f2;border-color:#93c5fd}.btn.ig{background:#701a75;border-color:#f472b6}.btn.tt{background:#090a0f;border-color:#25f4ee}.btn.gold{background:#f5bd38;color:#1b1305;border-color:#f5bd38}
-    .panel{display:none;background:#0f172a;border-color:#475569}.panel.open{display:block}
-    .pill{display:inline-block;margin:5px 5px 0 0;padding:7px 12px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;font-size:12px}
-    .pill.gold{background:#f5bd38;color:#1b1305}.pill.dark{background:#1e293b;border:1px solid #64748b}.pill.warn{background:#b45309;cursor:pointer}
-    .inp{width:100%;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px}
-    .msg{font-size:13px;color:#93c5fd;min-height:18px;margin-top:6px}
-    .mono{font-family:ui-monospace,Consolas,monospace;color:#fde68a}
+    .mode-btn{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#e5e7eb;font-weight:700;cursor:pointer}
+    .mode-btn.active{background:rgba(255,255,255,.22);color:#fff;border-color:#fff}
+    .inp{width:100%;padding:11px 12px;margin:6px 0;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.42);color:#fff;font-size:14px}
+    .msg{font-size:13px;color:#e5e7eb;min-height:18px;margin-top:6px}
+    .mono{font-family:ui-monospace,Consolas,monospace}
     #site{display:none}
   </style>
 </head>
 <body>
-  <div id="auth" class="auth">
-    <span class="tag">LAGUNA SMP</span>
-    <h2 id="authTitle" style="margin:10px 0 4px">Intră în hub</h2>
-    <div class="mode-switch" role="tablist">
-      <button id="tabLogin" class="mode-btn active" type="button" role="tab" aria-selected="true">Login</button>
-      <button id="tabRegister" class="mode-btn" type="button" role="tab" aria-selected="false">Register</button>
-    </div>
+  <svg class="glyph-bg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M90 820 v160 m0-160 c0-55 75-55 75 0 c0 36-35 52-75 52" fill="none" stroke="#111" stroke-width="14"/>
+    <path d="M510 260 c90-80 210-65 260 15 c-65-25-130-15-175 25 c55 15 95 55 100 110 c-35-35-70-40-105-20" fill="none" stroke="#111" stroke-width="8"/>
+  </svg>
 
+  <div id="auth" class="wrap auth">
+    <div style="letter-spacing:.18em;font-size:12px;opacity:.85">LAGUNA SMP</div>
+    <h2 id="authTitle" style="margin:8px 0 4px">Intră în hub</h2>
+    <div class="mode-switch" role="tablist">
+      <button id="tabLogin" class="mode-btn active" type="button">Login</button>
+      <button id="tabRegister" class="mode-btn" type="button">Register</button>
+    </div>
     <input id="u" class="inp" autocomplete="username" placeholder="Nickname Minecraft">
     <input id="p" class="inp" type="password" autocomplete="current-password" placeholder="Parolă (min 4)">
     <input id="p2" class="inp" type="password" autocomplete="new-password" placeholder="Confirmă parola" style="display:none">
-
-    <button id="submitAuth" class="btn gold" type="button" style="text-align:center">Intră în cont</button>
-    <button id="guestBtn" class="btn" type="button" style="text-align:center">Continuă ca vizitator</button>
+    <button id="submitAuth" class="mbtn" type="button" style="margin-top:8px;min-height:50px;font-size:15px">Intră în cont</button>
+    <button id="guestBtn" class="mini-btn" type="button" style="width:100%;margin-top:8px;padding:10px">Continuă ca vizitator</button>
     <div id="aMsg" class="msg"></div>
   </div>
 
   <div id="site" class="wrap">
-    <section class="hero">
-      <div class="row">
-        <span class="tag">SURVIVAL • CPVP</span>
-        <div>
-          <span id="nick" class="mono" style="margin-right:8px"></span>
-          <button id="outBtn" class="pill warn" type="button" style="margin:0">Ieși</button>
-        </div>
-      </div>
-      <h1>LAGUNA SMP</h1>
-      <p>Server românesc cu crate-uri, efecte mace, evenimente și comunitate activă.</p>
-      <div class="cta-row">
-        <a class="cta-btn cta-ghost" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Cere ajutor</a>
-      </div>
-    </section>
-
-    <div class="card">
-      <div class="row">
-        <div>
-          <div style="font-size:12px;color:#94a3b8">IP SERVER</div>
-          <b id="ipLbl" class="mono" style="font-size:17px">play.laguna-smp.ro</b>
-        </div>
-        <button id="ipBtn" class="pill gold" type="button" style="margin:0">Copiază IP</button>
-      </div>
-      <div id="ipMsg" class="msg"></div>
+    <div class="top-bar">
+      <span id="nick" class="mono"></span>
+      <button id="outBtn" class="mini-btn" type="button">Ieși</button>
     </div>
 
-    <button class="btn" type="button" data-p="pWel">Welcome &amp; Info</button>
-    <a class="btn dc" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord Comunitate</a>
-    <button class="btn ig" type="button" data-p="pIg">Instagram</button>
-    <button class="btn tt" type="button" data-p="pTt">TikTok</button>
-    <button class="btn" type="button" data-p="pStore">Store &amp; Ranks</button>
+    <div class="emblem" aria-label="LAGUNA Emblem">
+      <svg width="96" height="96" viewBox="0 0 100 100">
+        <polygon points="50,8 88,36 74,88 26,88 12,36" fill="none" stroke="#f8fafc" stroke-width="4"/>
+        <polygon points="50,24 72,48 50,76 28,48" fill="#e5e7eb" fill-opacity=".85"/>
+      </svg>
+    </div>
 
-    <div id="pWel" class="panel">Survival, CPvP, efecte mace, elytra trails și crate-uri. Respectă regulile și echipa.</div>
-    <div id="pIg" class="panel"><a class="pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide @zenny._.133</a></div>
-    <div id="pTt" class="panel"><a class="pill dark" href="https://www.tiktok.com/@zenny._.13?_r=1&amp;_t=ZN-9CVNvVIkUw2" target="_blank" rel="noopener">Deschide @zenny._.13</a></div>
-    <div id="pStore" class="panel">
-      <div style="font-size:13px;color:#cbd5e1">Rank curent: <b id="curRank" class="mono">Member</b></div>
-      <a class="pill gold" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
+    <div class="stack">
+      <button class="mbtn" type="button" data-p="pShop">SHOP</button>
+      <button class="mbtn" type="button" data-p="pApproved">SERVER IP</button>
+      <button class="mbtn" type="button" data-p="pAbout">ABOUT US</button>
+      <button class="mbtn" type="button" data-p="pContact">CONTACT</button>
+    </div>
+
+    <div id="pShop" class="panel">
+      <div>Rank curent: <b id="curRank" class="mono">Member</b></div>
+      <div style="margin-top:10px">
+        <a class="mini-btn" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
+      </div>
+    </div>
+
+    <div id="pApproved" class="panel">
+      <div>IP Server: <b id="ipLbl" class="mono">play.laguna-smp.ro</b></div>
+      <div style="margin-top:10px">
+        <button id="ipBtn" class="mini-btn" type="button">Copiază IP</button>
+        <span id="ipMsg" class="msg" style="margin-left:8px"></span>
+      </div>
+    </div>
+
+    <div id="pAbout" class="panel">
+      LAGUNA SMP — Survival, CPvP, efecte mace, elytra trails și crate-uri.
+    </div>
+
+    <div id="pContact" class="panel">
+      <a class="mini-btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord Comunitate</a>
+      <a class="mini-btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener" style="margin-left:6px">Cere ajutor</a>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.tiktok.com/@zenny._.13?_r=1&amp;_t=ZN-9CVNvVIkUw2" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.6 6.8a4.8 4.8 0 0 1-3.1-4.5h-3.1v12.4a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9a5.8 5.8 0 1 0 5 5.7V8.9a7.9 7.9 0 0 0 4.6 1.5V7.3c-.5 0-1-.2-1.5-.5Z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
     </div>
   </div>
 
   <script>
     (function(){
-      var STORE_KEY="laguna_hub_persistent_v3";
-      var COOKIE_KEY="laguna_hub_user";
-      var S={user:"",ip:"play.laguna-smp.ro",ranks:{},users:{}};
-      var mode="login";
+      var STORE_KEY="laguna_hub_persistent_v3",COOKIE_KEY="laguna_hub_user";
+      var S={user:"",ip:"play.laguna-smp.ro",ranks:{},users:{}},mode="login";
       var $=function(id){return document.getElementById(id);};
 
       function readCookie(name){
@@ -109,31 +171,19 @@
         return "";
       }
       function writeCookie(name,val,days){
-        var maxAge=days*86400;
-        document.cookie=name+"="+encodeURIComponent(val)+"; max-age="+maxAge+"; path=/; SameSite=Lax";
+        document.cookie=name+"="+encodeURIComponent(val)+"; max-age="+(days*86400)+"; path=/; SameSite=Lax";
       }
       function loadSaved(){
         try{
           var raw=localStorage.getItem(STORE_KEY);
-          if(raw){
-            var d=JSON.parse(raw);
-            if(d&&typeof d==="object")S=Object.assign(S,d);
-          }
+          if(raw){var d=JSON.parse(raw);if(d&&typeof d==="object")S=Object.assign(S,d);}
         }catch(e){}
-        var cookieUser=readCookie(COOKIE_KEY);
-        if(!S.user&&cookieUser)S.user=cookieUser;
+        var c=readCookie(COOKIE_KEY);
+        if(!S.user&&c)S.user=c;
       }
       function save(){
-        try{
-          localStorage.setItem(STORE_KEY,JSON.stringify({
-            user:S.user,
-            ip:S.ip,
-            ranks:S.ranks,
-            users:S.users
-          }));
-        }catch(e){}
-        if(S.user)writeCookie(COOKIE_KEY,S.user,30);
-        else writeCookie(COOKIE_KEY,"",-1);
+        try{localStorage.setItem(STORE_KEY,JSON.stringify({user:S.user,ip:S.ip,ranks:S.ranks,users:S.users}));}catch(e){}
+        if(S.user)writeCookie(COOKIE_KEY,S.user,30);else writeCookie(COOKIE_KEY,"",-1);
       }
       function loadHash(){
         try{
@@ -144,15 +194,9 @@
         }catch(e){}
       }
       function fetchRanksJson(){
-        fetch("./ranks.json",{cache:"no-store"}).then(function(r){
-          return r.ok?r.json():null;
-        }).then(function(map){
-          if(map&&typeof map==="object"){
-            S.ranks=Object.assign({},map,S.ranks);
-            save();
-            render();
-          }
-        }).catch(function(){});
+        fetch("./ranks.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;})
+          .then(function(map){if(map&&typeof map==="object"){S.ranks=Object.assign({},map,S.ranks);save();render();}})
+          .catch(function(){});
       }
       function hashPass(str){
         var h=2166136261;
@@ -164,11 +208,8 @@
         var isReg=mode==="register";
         $("tabLogin").classList.toggle("active",!isReg);
         $("tabRegister").classList.toggle("active",isReg);
-        $("tabLogin").setAttribute("aria-selected",String(!isReg));
-        $("tabRegister").setAttribute("aria-selected",String(isReg));
         $("authTitle").textContent=isReg?"Creează cont":"Intră în hub";
         $("p2").style.display=isReg?"block":"none";
-        $("p").autocomplete=isReg?"new-password":"current-password";
         $("submitAuth").textContent=isReg?"Înregistrează-te":"Intră în cont";
         $("aMsg").textContent="";
       }
@@ -190,22 +231,17 @@
       $("tabLogin").onclick=function(){setMode("login");};
       $("tabRegister").onclick=function(){setMode("register");};
       $("submitAuth").onclick=function(){
-        var u=$("u").value.trim(),p=$("p").value,p2=$("p2").value;
-        var key=u.toLowerCase();
+        var u=$("u").value.trim(),p=$("p").value,p2=$("p2").value,key=u.toLowerCase();
         if(u.length<2){$("aMsg").textContent="Nickname minim 2 caractere.";return;}
         if(p.length<4){$("aMsg").textContent="Parola trebuie să aibă minim 4 caractere.";return;}
         if(mode==="register"){
           if(p!==p2){$("aMsg").textContent="Parolele nu coincid.";return;}
           if(S.users[key]){$("aMsg").textContent="Există deja un cont cu acest nickname.";return;}
           S.users[key]={nick:u,passHash:hashPass(p)};
-          S.user=u;save();render();
-          return;
+          S.user=u;save();render();return;
         }
         var acc=S.users[key];
-        if(acc&&acc.passHash!==hashPass(p)){
-          $("aMsg").textContent="Parolă greșită pentru acest nickname.";
-          return;
-        }
+        if(acc&&acc.passHash!==hashPass(p)){$("aMsg").textContent="Parolă greșită pentru acest nickname.";return;}
         if(!acc)S.users[key]={nick:u,passHash:hashPass(p)};
         S.user=u;save();render();
       };
@@ -213,7 +249,7 @@
       $("outBtn").onclick=function(){S.user="";$("p").value="";$("p2").value="";save();render();};
       $("ipBtn").onclick=function(){
         if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(S.ip).catch(function(){});
-        $("ipMsg").textContent="IP copiat: "+S.ip;
+        $("ipMsg").textContent="Copiat: "+S.ip;
       };
       document.querySelectorAll("[data-p]").forEach(function(b){
         b.onclick=function(){
@@ -222,9 +258,7 @@
           if(open)el.classList.add("open");
         };
       });
-      loadSaved();
-      render();
-      fetchRanksJson();
+      loadSaved();render();fetchRanksJson();
     })();
   </script>
 </body>
