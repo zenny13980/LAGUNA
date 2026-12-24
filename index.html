@@ -128,7 +128,25 @@
 </div>
 
 <script>
-var mode="login",UKEY="laguna_u",SKEY="laguna_s";
+var mode="login",memUsers={},memSession="";
+
+function readStore(k){
+  try{return localStorage.getItem(k)||"";}catch(e){return k==="laguna_s"?memSession:"";}
+}
+function writeStore(k,v){
+  try{localStorage.setItem(k,v);}catch(e){if(k==="laguna_s")memSession=v;}
+}
+function delStore(k){
+  try{localStorage.removeItem(k);}catch(e){if(k==="laguna_s")memSession="";}
+}
+function getUsers(){
+  try{return JSON.parse(readStore("laguna_u")||"{}");}catch(e){return memUsers;}
+}
+function saveUsers(u){
+  memUsers=u;
+  try{localStorage.setItem("laguna_u",JSON.stringify(u));}catch(e){}
+}
+
 function openPanel(id){
   var list=["pStore","pRules","pSupport","pStaff","pAccount"];
   for(var i=0;i<list.length;i++){
@@ -138,12 +156,14 @@ function openPanel(id){
     else el.classList.remove("open");
   }
 }
+
 function copyVal(val,outId,msg){
   var out=document.getElementById(outId);
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(val).then(function(){if(out)out.textContent=msg;},function(){if(out)out.textContent=val;});
   }else if(out){out.textContent=val;}
 }
+
 function buildStaffApp(){
   var g=function(id){return document.getElementById(id).value.trim();};
   var info=document.getElementById("staffInfo");
@@ -155,6 +175,7 @@ function buildStaffApp(){
   pre.textContent=txt;pre.style.display="block";
   copyVal(txt,"staffInfo","Copiat.");
 }
+
 function setMode(m){
   mode=m;
   document.getElementById("tLogin").className="tab"+(m==="login"?" active":"");
@@ -162,7 +183,7 @@ function setMode(m){
   document.getElementById("accBtn").textContent=m==="reg"?"Creează cont":"Intră în cont";
   document.getElementById("accMsg").textContent="";
 }
-function getUsers(){try{return JSON.parse(localStorage.getItem(UKEY)||"{}");}catch(e){return {};}}
+
 function doAuth(){
   var u=document.getElementById("accUser").value.trim().toLowerCase();
   var p=document.getElementById("accPass").value;
@@ -171,17 +192,28 @@ function doAuth(){
   var users=getUsers();
   if(mode==="reg"){
     if(users[u]){msg.textContent="Contul există deja.";return;}
-    users[u]=p;localStorage.setItem(UKEY,JSON.stringify(users));localStorage.setItem(SKEY,u);
+    users[u]=p;saveUsers(users);writeStore("laguna_s",u);
     syncBadge();msg.textContent="Cont creat: "+u;
   }else{
     if(users[u]!==p){msg.textContent="Date greșite.";return;}
-    localStorage.setItem(SKEY,u);syncBadge();msg.textContent="Autentificat: "+u;
+    writeStore("laguna_s",u);syncBadge();msg.textContent="Autentificat: "+u;
   }
 }
-function doLogout(){localStorage.removeItem(SKEY);syncBadge();document.getElementById("accMsg").textContent="Deconectat.";}
-function syncBadge(){var s=localStorage.getItem(SKEY);document.getElementById("accBadge").textContent=s?("Cont: "+s):"Neautentificat";}
+
+function doLogout(){
+  delStore("laguna_s");
+  syncBadge();
+  document.getElementById("accMsg").textContent="Deconectat.";
+}
+
+function syncBadge(){
+  var s=readStore("laguna_s");
+  document.getElementById("accBadge").textContent=s?("Cont: "+s):"Neautentificat";
+}
+
 if(window.location.hash==="#staff"){document.getElementById("pStaff").classList.add("open");}
 syncBadge();
 </script>
 </body>
 </html>
+
