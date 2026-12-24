@@ -1,140 +1,50 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LAGUNA SITE</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 12px;
-      background-color: #0b1020;
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      background-color: #121a33;
-      border: 2px solid #334155;
-      border-radius: 24px;
-      padding: 22px 16px;
-    }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 42px;
-      line-height: 1.1;
-    }
-    .subtitle {
-      margin: 0 0 20px 0;
-      font-size: 18px;
-      color: #cbd5e1;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-      text-decoration: none;
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
-      font-size: 28px;
-      font-weight: bold;
-      text-align: left;
-      cursor: pointer;
-      border: 3px solid #94a3b8;
-    }
-    .btn span {
-      display: block;
-      font-size: 17px;
-      font-weight: normal;
-      color: #e2e8f0;
-      margin-top: 4px;
-    }
-    .btn-discord { background-color: #35384b; }
-    .btn-rules   { background-color: #232a46; }
-    .btn-support { background-color: #1d3547; }
-
-    .card {
-      background-color: #141318;
-      border: 2px solid #3f3f46;
-      border-radius: 22px;
-      padding: 24px 20px;
-      margin-top: 18px;
-    }
-    .kicker {
-      margin: 0 0 8px 0;
-      font-size: 14px;
-      letter-spacing: 2px;
-      color: #a1a1aa;
-    }
-    .brand {
-      margin: 0 0 14px 0;
-      font-size: 38px;
-      font-family: "Courier New", Courier, monospace;
-      font-weight: bold;
-      color: #e4e4e7;
-    }
-    .desc {
-      margin: 0;
-      font-size: 19px;
-      line-height: 1.55;
-      color: #f4f4f5;
-    }
-
-    .panel {
-      display: none;
-      background-color: #0f172a;
-      border: 2px solid #60a5fa;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .panel h2 {
-      margin: 0 0 12px 0;
-      font-size: 26px;
-    }
-    .panel p, .panel li {
-      font-size: 18px;
-      line-height: 1.5;
-    }
-    .panel ul {
-      padding-left: 20px;
-      margin: 0 0 14px 0;
-    }
-    .link-box {
-      display: block;
-      padding: 14px;
-      background-color: #020617;
-      border: 1px solid #38bdf8;
-      border-radius: 12px;
-      color: #7dd3fc;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 17px;
-      word-break: break-all;
-      margin-bottom: 12px;
-    }
-    .small-btn {
-      display: inline-block;
-      padding: 14px 20px;
-      border-radius: 12px;
-      border: 0;
-      background-color: #5865f2;
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-      margin-right: 8px;
-      margin-bottom: 8px;
-    }
-    .close-btn {
-      background-color: #334155;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAGUNA SITE</title>
 </head>
-<body>
-  <div class="wrap">
-    <h1>LAGUNA SITE</h1>
-    <p class
+<body style="margin:0;padding:16px;background:#0b1020;color:#fff;font-family:Arial,sans-serif;">
+  <div style="background:#121a33;border:2px solid #334155;border-radius:20px;padding:20px;">
+    <h1 style="margin:0 0 12px;font-size:36px;">LAGUNA SITE</h1>
+    <p style="margin:0 0 18px;font-size:18px;color:#cbd5e1;">Alege o opțiune:</p>
+
+    <a href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer"
+       style="display:block;padding:20px;margin-bottom:14px;border-radius:999px;background:#35384b;color:#fff;text-decoration:none;font-size:24px;font-weight:bold;">
+      Discord — Join the community
+    </a>
+
+    <button type="button" onclick="var r=document.getElementById('r');r.style.display=r.style.display==='block'?'none':'block';"
+            style="display:block;width:100%;padding:20px;margin-bottom:14px;border-radius:999px;background:#232a46;color:#fff;border:2px solid #94a3b8;font-size:24px;font-weight:bold;text-align:left;">
+      Reguli
+    </button>
+    <div id="r" style="display:none;background:#0f172a;padding:16px;border-radius:16px;margin-bottom:14px;font-size:17px;line-height:1.5;">
+      1. Fără hack-uri.<br>
+      2. Respect în chat.<br>
+      3. Fără bug abuse.<br>
+      4. Trade-uri corecte.<br>
+      5. Fără reclamă.
+    </div>
+
+    <button type="button" onclick="var s=document.getElementById('s');s.style.display=s.style.display==='block'?'none':'block';"
+            style="display:block;width:100%;padding:20px;margin-bottom:18px;border-radius:999px;background:#1d3547;color:#fff;border:2px solid #94a3b8;font-size:24px;font-weight:bold;text-align:left;">
+      Support
+    </button>
+    <div id="s" style="display:none;background:#0f172a;padding:16px;border-radius:16px;margin-bottom:18px;font-size:17px;line-height:1.5;">
+      Link ticket: <span style="color:#7dd3fc;">https://discord.gg/3ctxtcHE4</span><br><br>
+      <a href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:bold;">Deschide Support</a>
+    </div>
+
+    <div style="background:#141318;border:2px solid #3f3f46;border-radius:18px;padding:20px;">
+      <div style="font-size:13px;letter-spacing:2px;color:#a1a1aa;">BUN VENIT LA</div>
+      <div style="font-size:32px;font-family:monospace;font-weight:bold;margin:8px 0 12px;">LAGUNA</div>
+      <p style="margin:0;font-size:18px;line-height:1.55;">
+        Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres!
+        Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top
+        din crate-uri custom, domină economia și urcă în top. Alătură-te azi!
+      </p>
+    </div>
+  </div>
+</body>
+</html>
