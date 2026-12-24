@@ -23,9 +23,9 @@
     .ip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
     .ip-code{font-size:17px;font-weight:800;color:#93c5fd;font-family:monospace}
     .ip-msg{margin-top:8px;font-size:13px;font-weight:700;color:#fca5a5;min-height:18px}
-    .card{margin-top:14px;padding:16px;border-radius:18px;background:#141318;border:2px solid #3f3f46}
     .panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
     .panel.open{display:block}
+    .welcome-panel{background:#141318;border-color:#3f3f46}
     .step{margin:10px 0;padding:12px;border-radius:14px;background:#191817;border:1px solid #2b2b30}
     .tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2e343b;font-weight:700;margin-bottom:6px}
     .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
@@ -98,10 +98,17 @@
       <div id="ipMsg" class="ip-msg"></div>
     </div>
 
+    <button id="btnWelcome" class="btn" type="button" onclick="showPanel('pWelcome')">Welcome — Bun venit pe LAGUNA</button>
     <a class="btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord — Join the community</a>
     <button id="btnStore" class="btn blue" type="button" onclick="showPanel('pStore')">Store — Meniu magazin</button>
     <button id="btnRules" class="btn" type="button" onclick="showPanel('pRules')">Reguli</button>
     <button id="btnSupport" class="btn" type="button" onclick="showPanel('pSupport')">Support</button>
+
+    <div id="pWelcome" class="panel welcome-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
+      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
+      <p style="margin:0;color:#e4e4e7;line-height:1.55">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
+    </div>
 
     <div id="pStore" class="panel">
       <h2 style="margin:0 0 10px">Meniu Store</h2>
@@ -146,12 +153,6 @@
       <button class="linkbtn" type="button" onclick="makeStaff()">Generează &amp; Copiază</button>
       <pre id="staffOut"></pre>
       <div id="staffInfo" style="margin-top:8px;color:#93c5fd;font-size:13px"></div>
-    </div>
-
-    <div class="card">
-      <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
-      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
-      <p style="margin:0;color:#e4e4e7;line-height:1.5">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
     </div>
   </div>
 
@@ -261,7 +262,7 @@ function doSignOut() {
 }
 
 function showPanel(id) {
-  var panels = ["pStore", "pRules", "pSupport", "pStaff"];
+  var panels = ["pWelcome", "pStore", "pRules", "pSupport", "pStaff"];
   for (var i = 0; i < panels.length; i++) {
     var el = document.getElementById(panels[i]);
     if (!el) continue;
