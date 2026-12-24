@@ -5,260 +5,41 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LAGUNA SITE</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 14px;
-      background: #0b1020;
-      color: #f4f4f5;
-      font-family: Arial, sans-serif;
-    }
-    .auth-box {
-      max-width: 440px;
-      margin: 24px auto;
-      background: #121a33;
-      border: 2px solid #334155;
-      border-radius: 24px;
-      padding: 20px;
-    }
-    .box {
-      display: none;
-      max-width: 560px;
-      margin: 0 auto;
-      background: #121a33;
-      border: 2px solid #334155;
-      border-radius: 24px;
-      padding: 20px;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 18px;
-      margin: -20px -20px 20px;
-      background: #1b0b0b;
-      border-bottom: 2px solid #5c2b2b;
-      border-radius: 22px 22px 0 0;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .logo {
-      width: 76px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid #71717a;
-      background: #0f2a2e;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      line-height: 1.1;
-    }
-    .user-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .nick {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .role-badge {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: #3d2222;
-      border: 1px solid #7c4444;
-      color: #ffe4dc;
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .exit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid #7c4444;
-      background: #2d1515;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .exit-btn:hover {
-      background: #471c1c;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      margin: 10px 0;
-      padding: 16px 18px;
-      border-radius: 18px;
-      border: 2px solid #64748b;
-      background: #273046;
-      color: #fff;
-      font-size: 20px;
-      font-weight: 700;
-      text-align: left;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .blue {
-      background: #2563eb;
-      border-color: #93c5fd;
-    }
-    .card {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 18px;
-      background: #141318;
-      border: 2px solid #3f3f46;
-    }
-    .panel {
-      display: none;
-      margin-top: 12px;
-      padding: 16px;
-      border-radius: 18px;
-      background: #141312;
-      border: 2px solid #60a5fa;
-    }
-    .panel.open {
-      display: block;
-    }
-    .step {
-      margin: 10px 0;
-      padding: 12px;
-      border-radius: 14px;
-      background: #191817;
-      border: 1px solid #2b2b30;
-    }
-    .tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: #2e343b;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .linkbtn {
-      display: inline-block;
-      margin: 6px 6px 0 0;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: #2563eb;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      border: 0;
-      cursor: pointer;
-    }
-    .darkbtn {
-      background: #1d2747;
-      border: 1px solid #93c5fd;
-    }
-    .lbl {
-      display: block;
-      margin: 10px 0 4px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-    .inp, .txt {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      background: #0b101b;
-      color: #fff;
-      font-size: 15px;
-      font-family: Arial, sans-serif;
-    }
-    .txt {
-      min-height: 74px;
-      resize: vertical;
-    }
-    pre {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #070a12;
-      border: 1px solid #60a5fa;
-      color: #dbeafe;
-      font-size: 13px;
-      white-space: pre-wrap;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .tab {
-      flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: #2563eb;
-      border-color: #93c5fd;
-    }
-    .msg {
-      margin-top: 10px;
-      color: #93c5fd;
-      font-size: 13px;
-      min-height: 18px;
-    }
-    .how-box {
-      margin: 0 0 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: #1a0b0b;
-      border: 1px solid #4a1c1c;
-    }
-    .how-kicker {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #f5f0eb;
-      margin: 0 0 8px;
-    }
-    .how-num {
-      font-size: 26px;
-      font-weight: 900;
-      color: #c92a2a;
-      line-height: 1;
-      margin: 0 0 4px;
-    }
-    .how-title {
-      font-size: 18px;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: #f5f0eb;
-      margin: 0 0 4px;
-    }
-    .how-sub {
-      font-size: 13px;
-      color: #d6c7c2;
-      margin: 0;
-      line-height: 1.4;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sans-serif}
+    .auth-box{max-width:440px;margin:24px auto;background:#121a33;border:2px solid #334155;border-radius:24px;padding:20px}
+    .box{display:none;max-width:560px;margin:0 auto;background:#121a33;border:2px solid #334155;border-radius:24px;padding:20px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin:-20px -20px 20px;background:#1b0b0b;border-bottom:2px solid #5c2b2b;border-radius:22px 22px 0 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .logo{width:76px;height:54px;object-fit:cover;border-radius:10px;border:1px solid #71717a;background:#0f2a2e;flex-shrink:0}
+    .brand-title{font-size:22px;font-weight:900;letter-spacing:0.6px;line-height:1.1}
+    .user-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .nick{font-size:17px;font-weight:800;color:#fff}
+    .role-badge{padding:6px 12px;border-radius:10px;background:#3d2222;border:1px solid #7c4444;color:#ffe4dc;font-size:14px;font-weight:800}
+    .exit-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;border:1px solid #7c4444;background:#2d1515;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+    .exit-btn:hover{background:#471c1c}
+    .btn{display:block;width:100%;margin:10px 0;padding:16px 18px;border-radius:18px;border:2px solid #64748b;background:#273046;color:#fff;font-size:20px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+    .blue{background:#2563eb;border-color:#93c5fd}
+    .card{margin-top:14px;padding:16px;border-radius:18px;background:#141318;border:2px solid #3f3f46}
+    .panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:#141312;border:2px solid #60a5fa}
+    .panel.open{display:block}
+    .step{margin:10px 0;padding:12px;border-radius:14px;background:#191817;border:1px solid #2b2b30}
+    .tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2e343b;font-weight:700;margin-bottom:6px}
+    .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+    .darkbtn{background:#1d2747;border:1px solid #93c5fd}
+    .lbl{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cbd5e1}
+    .inp,.txt{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:15px;font-family:Arial,sans-serif}
+    .txt{min-height:74px;resize:vertical}
+    pre{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#070a12;border:1px solid #60a5fa;color:#dbeafe;font-size:13px;white-space:pre-wrap}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}
+    .tab{flex:1;padding:10px;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:700;cursor:pointer}
+    .tab.active{background:#2563eb;border-color:#93c5fd}
+    .msg{margin-top:10px;color:#93c5fd;font-size:13px;min-height:18px}
+    .how-box{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#1a0b0b;border:1px solid #4a1c1c}
+    .how-kicker{font-size:20px;font-weight:900;letter-spacing:0.6px;text-transform:uppercase;color:#f5f0eb;margin:0 0 8px}
+    .how-num{font-size:26px;font-weight:900;color:#c92a2a;line-height:1;margin:0 0 4px}
+    .how-title{font-size:18px;font-weight:900;text-transform:uppercase;color:#f5f0eb;margin:0 0 4px}
+    .how-sub{font-size:13px;color:#d6c7c2;margin:0;line-height:1.4}
   </style>
 </head>
 <body>
@@ -352,4 +133,72 @@
       <input id="stNick" class="inp" type="text" placeholder="Ex: AlexMC / 16 ani">
       <label class="lbl" for="stDc">2. Tag Discord &amp; Ore disponibile / zi</label>
       <input id="stDc" class="inp" type="text" placeholder="Ex: alex_dc / 2-3 ore">
-      <label class="lbl" for="st
+      <label class="lbl" for="stExp">3. Ai mai fost staff? Ce comenzi de moderare cunoști?</label>
+      <textarea id="stExp" class="txt" placeholder="Experiență anterioară, mute, kick, ban, inspect..."></textarea>
+      <label class="lbl" for="stFriend">4. Un prieten îți cere să treci cu vederea un hack. Ce faci?</label>
+      <textarea id="stFriend" class="txt" placeholder="Explică pas cu pas..."></textarea>
+      <label class="lbl" for="stChat">5. Ceartă pe chat: unul înjură, celălalt face spam. Cum intervii?</label>
+      <textarea id="stChat" class="txt" placeholder="Ordinea sancțiunilor și calmarea chat-ului..."></textarea>
+      <label class="lbl" for="stTicket">6. Cineva deschide ticket că n-a primit un rank cumpărat. Cum îl ajuți?</label>
+      <textarea id="stTicket" class="txt" placeholder="Ce verifici și cui predai cazul (zeeny._.13 / support)..."></textarea>
+      <button id="buildStaffBtn" class="linkbtn" type="button">Generează &amp; Copiază aplicația</button>
+      <a class="linkbtn darkbtn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Trimite în Ticket</a>
+      <button id="copyStaffContact" class="linkbtn darkbtn" type="button">Copiază zeeny._.13</button>
+      <pre id="staffOut"></pre>
+      <div id="staffInfo" style="margin-top:8px;color:#93c5fd;font-size:13px"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
+      <h2 style="margin:4px 0 10px;font-size:28px">LAGUNA</h2>
+      <p style="margin:0;color:#e4e4e7;line-height:1.5">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mode = "login";
+      var mem = { users: {}, session: "" };
+
+      function safeParse(str) {
+        try { return JSON.parse(str); } catch (e) { return null; }
+      }
+
+      function loadState() {
+        try {
+          var lsUsers = localStorage.getItem("laguna_u");
+          var lsSess = localStorage.getItem("laguna_s");
+          var uObj = lsUsers ? safeParse(lsUsers) : null;
+          if (uObj && typeof uObj === "object") mem.users = uObj;
+          if (typeof lsSess === "string" && lsSess) mem.session = lsSess;
+        } catch (e) {}
+
+        try {
+          if (window.name && window.name.indexOf("LAGUNA:") === 0) {
+            var parsed = safeParse(window.name.slice(7));
+            if (parsed && typeof parsed === "object") {
+              if (parsed.users && typeof parsed.users === "object") mem.users = parsed.users;
+              if (typeof parsed.session === "string") mem.session = parsed.session;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem("laguna_u", JSON.stringify(mem.users));
+          if (mem.session) localStorage.setItem("laguna_s", mem.session);
+          else localStorage.removeItem("laguna_s");
+        } catch (e) {}
+        try {
+          window.name = "LAGUNA:" + JSON.stringify(mem);
+        } catch (e) {}
+      }
+
+      function setMode(m) {
+        mode = m === "reg" ? "reg" : "login";
+        document.getElementById("tLogin").className = "tab" + (mode === "login" ? " active" : "");
+        document.getElementById("tReg").className = "tab" + (mode === "reg" ? " active" : "");
+        document.getElementById("regHow").style.display = mode === "reg" ? "block" : "none";
+        document.getElementById("accBtn").textContent = mode === "reg" ? "Creează cont" : "Intră în cont";
+        document.getElementById
