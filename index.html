@@ -14,8 +14,6 @@
     p{margin:0;color:#cbd5e1;font-size:15px;line-height:1.5}
     .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
     .cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .12s ease,background .15s ease,border-color .15s ease}
-    .cta-primary{background:#f5bd38;color:#1b1305;border:1px solid #f5bd38}
-    .cta-primary:hover{background:#ffca47;transform:translateY(-1px)}
     .cta-ghost{background:#0b0908;color:#f8fafc;border:1px solid rgba(255,255,255,.18)}
     .cta-ghost:hover{border-color:rgba(255,255,255,.45);transform:translateY(-1px)}
     .card,.panel,.auth{background:#111827;border:1px solid #334155;border-radius:16px;padding:16px;margin:10px 0}
@@ -62,7 +60,6 @@
       <h1>LAGUNA SMP</h1>
       <p>Server românesc cu crate-uri, efecte mace, evenimente și comunitate activă.</p>
       <div class="cta-row">
-        <a class="cta-btn cta-primary" href="aplicatii-staff.html">Aplică în staff <span aria-hidden="true">→</span></a>
         <a class="cta-btn cta-ghost" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Cere ajutor</a>
       </div>
     </section>
@@ -83,8 +80,6 @@
     <button class="btn ig" type="button" data-p="pIg">Instagram</button>
     <button class="btn tt" type="button" data-p="pTt">TikTok</button>
     <button class="btn" type="button" data-p="pStore">Store &amp; Ranks</button>
-    <button class="btn" type="button" data-p="pFaq">FAQ (trimite întrebare)</button>
-    <a class="btn" href="https://zenny13980.github.io/ADMIN-PANEL/" target="_blank" rel="noopener">Admin Panel (Staff)</a>
 
     <div id="pWel" class="panel">Survival, CPvP, efecte mace, elytra trails și crate-uri. Respectă regulile și echipa.</div>
     <div id="pIg" class="panel"><a class="pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide @zenny._.133</a></div>
@@ -95,22 +90,15 @@
       <a class="pill gold" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
       <div id="rMsg" class="msg"></div>
     </div>
-    <div id="pFaq" class="panel">
-      <input id="fq" class="inp" placeholder="Scrie o întrebare pentru staff...">
-      <button id="fqBtn" class="pill gold" type="button">Trimite FAQ</button>
-      <div id="fqMsg" class="msg"></div>
-      <div id="fqList" style="margin-top:8px;font-size:13px"></div>
-    </div>
   </div>
 
   <script>
     (function(){
       var RANKS=["Member","Willow","Infernal","Immortal"];
-      var S={user:"",rank:"Member",ip:"play.laguna-smp.ro",faqs:[]};
+      var S={user:"",rank:"Member",ip:"play.laguna-smp.ro"};
       var $=function(id){return document.getElementById(id);};
       try{Object.assign(S,JSON.parse(sessionStorage.getItem("laguna_hub_v1")||"{}"));}catch(e){}
       function save(){try{sessionStorage.setItem("laguna_hub_v1",JSON.stringify(S));}catch(e){}}
-      function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
       function render(){
         var logged=!!S.user;
         $("auth").style.display=logged?"none":"block";
@@ -124,9 +112,6 @@
         document.querySelectorAll("[data-r]").forEach(function(b){
           b.onclick=function(){S.rank=b.dataset.r;save();$("rMsg").textContent="Rank selectat local: "+S.rank;render();};
         });
-        $("fqList").innerHTML=S.faqs.map(function(f){
-          return '<div style="padding:6px 0;border-top:1px solid #334155"><b>'+esc(f.u)+':</b> '+esc(f.q)+'</div>';
-        }).join("");
       }
       $("loginBtn").onclick=function(){
         var u=$("u").value.trim(),p=$("p").value;
@@ -146,11 +131,6 @@
           if(open)el.classList.add("open");
         };
       });
-      $("fqBtn").onclick=function(){
-        var q=$("fq").value.trim();if(!q){$("fqMsg").textContent="Scrie o întrebare.";return;}
-        S.faqs.unshift({u:S.user,q:q});S.faqs=S.faqs.slice(0,15);$("fq").value="";save();
-        $("fqMsg").textContent="Salvat local în această sesiune.";render();
-      };
       render();
     })();
   </script>
