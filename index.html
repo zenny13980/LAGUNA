@@ -149,15 +149,7 @@
         </svg>
         LAGUNA AI
       </button>
-      <div id="pAi" class="panel">
-        <div id="aiQuestion" style="font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:8px"></div>
-        <div id="aiAnswer" class="msg" style="color:#fde68a;margin-bottom:8px"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="aiCustomQ" class="inp" style="margin:0;flex:1;min-width:190px" placeholder="Pune tu o întrebare sau lasă AI-ul să aleagă...">
-          <button id="aiAskBtn" class="pill gold" type="button" style="margin:0;padding:10px 14px;cursor:pointer">Întreabă</button>
-          <button id="aiNextBtn" class="pill dark" type="button" style="margin:0;padding:10px 14px;cursor:pointer">Altă întrebare</button>
-        </div>
-      </div>
+      <div id="pAi" class="panel"></div>
     </div>
   </div>
 
@@ -294,77 +286,6 @@
       loadSaved();
       render();
       fetchRanksJson();
-    })();
-  </script>
-
-  <script>
-    (function(){
-      var qEl=document.getElementById("aiQuestion");
-      var aEl=document.getElementById("aiAnswer");
-      var inpEl=document.getElementById("aiCustomQ");
-      var askBtn=document.getElementById("aiAskBtn");
-      var nextBtn=document.getElementById("aiNextBtn");
-      if(!qEl||!aEl||!inpEl||!askBtn||!nextBtn)return;
-
-      var POOL=[
-        "Cum se numea primul tău base sau item preferat de pe Survival?",
-        "Ce rank ți-ai dori să deblochezi următor pe LAGUNA SMP?",
-        "Preferi CPvP cu mace sau sesiunile de build/crate-uri?",
-        "Ai încercat deja elytra trails pe server?",
-        "Ce întrebare i-ai pune acum staff-ului pe Discord?",
-        "Dacă ai putea adăuga un event nou în weekend, care ar fi?"
-      ];
-      var idx=0;
-
-      function getSession(){
-        var user="Vizitator",rank="Member";
-        try{
-          var raw=localStorage.getItem("laguna_hub_persistent_v3");
-          if(raw){
-            var d=JSON.parse(raw);
-            if(d&&d.user)user=d.user;
-            var k=(user||"").toLowerCase();
-            if(d&&d.ranks&&d.ranks[k]&&d.ranks[k].rank)rank=d.ranks[k].rank;
-          }
-        }catch(e){}
-        return {user:user,rank:rank};
-      }
-
-      function answerQuestion(q){
-        var s=String(q||"").toLowerCase();
-        var sess=getSession();
-        var ip=(document.getElementById("ipLbl")&&document.getElementById("ipLbl").textContent)||"play.laguna-smp.ro";
-        if(s.indexOf("ip")!==-1)return "IP-ul activ este "+ip+".";
-        if(s.indexOf("rank")!==-1||s.indexOf("cont")!==-1)return "Ești logat ca "+sess.user+" ("+sess.rank+").";
-        if(s.indexOf("store")!==-1)return "Store-ul este la https://zenny13980.github.io/Store/.";
-        if(s.indexOf("discord")!==-1||s.indexOf("ajutor")!==-1)return "Pentru suport folosește capsula Cere ajutor.";
-        return "Întrebare notată pentru "+sess.user+" ("+sess.rank+"): poți verifica detaliile pe server ("+ip+") sau în meniurile de mai sus.";
-      }
-
-      function setQuestion(text){
-        qEl.textContent="LAGUNA AI: "+text;
-        aEl.textContent="";
-      }
-
-      function nextQuestion(){
-        if(window.LagunaAI&&typeof window.LagunaAI.nextQuestion==="function"){
-          setQuestion(window.LagunaAI.nextQuestion());
-          return;
-        }
-        setQuestion(POOL[idx%POOL.length]);
-        idx++;
-      }
-
-      askBtn.onclick=function(){
-        var q=inpEl.value.trim();
-        if(!q){nextQuestion();return;}
-        setQuestion(q);
-        aEl.textContent=answerQuestion(q);
-        inpEl.value="";
-      };
-      nextBtn.onclick=nextQuestion;
-      inpEl.addEventListener("keydown",function(e){if(e.key==="Enter")askBtn.click();});
-      nextQuestion();
     })();
   </script>
   <script src="./laguna-ai.js"></script>
