@@ -19,19 +19,20 @@
     .site-logo{height:30px;width:auto;border-radius:6px;border:1px solid #2b4a4d}
     .btn{display:block;width:100%;margin:10px 0;padding:15px 16px;border-radius:16px;border:2px solid #64748b;background:#273046;color:#fff;font-size:19px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
     .blue{background:#2563eb;border-color:#93c5fd}
+    .owner-btn{background:#3b1322;border-color:#fb7185}
     .ip-card{margin:12px 0;padding:14px;border-radius:16px;background:#161b2e;border:2px solid #475569}
     .ip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .ip-msg{margin-top:8px;font-size:13px;font-weight:700;color:#fca5a5;min-height:18px}
     .panel{display:none;margin-top:12px;padding:16px;border-radius:16px;background:#141318;border:2px solid #60a5fa}
     .panel.open{display:block}
+    .owner-panel{background:#1c1116;border-color:#fb7185}
     .step{margin:10px 0;padding:12px;border-radius:12px;background:#191817;border:1px solid #2b2b30}
     .tag{display:inline-block;padding:3px 9px;border-radius:7px;background:#2e343b;font-weight:700;margin-bottom:6px}
     .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
     .darkbtn{background:#1d2747;border:1px solid #93c5fd}
+    .owner-pill{background:#9f1239;border:1px solid #fda4af}
     .lbl{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cbd5e1}
-    .inp,.txt{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:15px;font-family:Arial,sans-serif}
-    .txt{min-height:70px;resize:vertical}
-    pre{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#070a12;border:1px solid #60a5fa;color:#dbeafe;font-size:13px;white-space:pre-wrap}
+    .inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:15px;font-family:Arial,sans-serif}
     .tabs{display:flex;gap:8px;margin-bottom:12px}
     .tab{flex:1;padding:10px;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:700;cursor:pointer}
     .tab.active{background:#2563eb;border-color:#93c5fd}
@@ -70,7 +71,7 @@
       <span class="brand-title">LAGUNA SMP</span>
       <div class="user-area">
         <span id="topNick" class="nick"></span>
-        <span class="role-badge">Jucător</span>
+        <span id="topRole" class="role-badge">Jucător</span>
         <button class="exit-btn" type="button" onclick="logout()">Ieși</button>
       </div>
     </div>
@@ -97,7 +98,7 @@
     <button class="btn blue" type="button" onclick="togglePanel('pStore')">Store</button>
     <button class="btn" type="button" onclick="togglePanel('pRules')">Reguli</button>
     <button class="btn" type="button" onclick="togglePanel('pSupport')">Support</button>
-    <button class="btn" type="button" onclick="togglePanel('pStaff')">Staff</button>
+    <button class="btn owner-btn" type="button" onclick="togglePanel('pOwner')">Owner</button>
 
     <div id="pWelcome" class="panel">
       <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
@@ -129,23 +130,18 @@
       <p style="margin:0;color:#cbd5e1">Ticket: <a style="color:#7dd3fc" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">discord.gg/3ctxtcHE4</a> · Plăți: <b>zeeny._.13</b></p>
     </div>
 
-    <div id="pStaff" class="panel">
-      <h2 style="margin:0 0 6px">Aplicație Staff</h2>
-      <label class="lbl" for="stNick">1. Nickname &amp; Vârstă</label>
-      <input id="stNick" class="inp" type="text">
-      <label class="lbl" for="stDc">2. Discord &amp; Ore / zi</label>
-      <input id="stDc" class="inp" type="text">
-      <label class="lbl" for="stExp">3. Experiență &amp; comenzi</label>
-      <textarea id="stExp" class="txt"></textarea>
-      <label class="lbl" for="stFriend">4. Prieten cu hack</label>
-      <textarea id="stFriend" class="txt"></textarea>
-      <label class="lbl" for="stChat">5. Ceartă / spam pe chat</label>
-      <textarea id="stChat" class="txt"></textarea>
-      <label class="lbl" for="stTicket">6. Ticket rank lipsă</label>
-      <textarea id="stTicket" class="txt"></textarea>
-      <button class="linkbtn" type="button" onclick="makeStaff()">Generează &amp; Copiază</button>
-      <pre id="staffOut"></pre>
-      <div id="staffInfo" class="msg"></div>
+    <div id="pOwner" class="panel owner-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#fda4af;font-weight:700">MENIU OWNER</div>
+      <h2 style="margin:4px 0 8px">Panou Owner LAGUNA SMP</h2>
+      <div class="step">
+        <div><b>Status IP:</b> <span id="ownerStatus">Nu e gata server încă.</span></div>
+        <button class="linkbtn owner-pill" type="button" onclick="toggleIpReady()">Schimbă status IP</button>
+      </div>
+      <div class="step">
+        <div><b>Link rapid Owner:</b></div>
+        <button class="linkbtn darkbtn" type="button" onclick="copyOwnerLink()">Copiază link #owner</button>
+        <div id="ownerInfo" class="msg"></div>
+      </div>
     </div>
   </div>
 
@@ -153,6 +149,7 @@
 var mode = "login";
 var users = {};
 var currentUser = "";
+var serverReady = false;
 
 function loadSession() {
   try {
@@ -186,6 +183,11 @@ function saveSession() {
   } catch (e) {}
 }
 
+function syncHash() {
+  if (!currentUser) return;
+  if (location.hash === "#owner") openPanel("pOwner");
+}
+
 function render() {
   var auth = document.getElementById("authScreen");
   var site = document.getElementById("siteScreen");
@@ -193,9 +195,7 @@ function render() {
     auth.style.display = "none";
     site.style.display = "block";
     document.getElementById("topNick").textContent = currentUser;
-    if (location.hash === "#staff") {
-      openPanel("pStaff");
-    }
+    syncHash();
   } else {
     site.style.display = "none";
     auth.style.display = "block";
@@ -238,13 +238,14 @@ function logout() {
 }
 
 function openPanel(id) {
-  var ids = ["pWelcome", "pStore", "pRules", "pSupport", "pStaff"];
+  var ids = ["pWelcome", "pStore", "pRules", "pSupport", "pOwner"];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (!el) continue;
     if (ids[i] === id) el.classList.add("open");
     else el.classList.remove("open");
   }
+  document.getElementById("topRole").textContent = id === "pOwner" ? "Owner" : "Jucător";
 }
 
 function togglePanel(id) {
@@ -254,8 +255,22 @@ function togglePanel(id) {
   openPanel(willOpen ? id : "");
 }
 
+function toggleIpReady() {
+  serverReady = !serverReady;
+  document.getElementById("ownerStatus").textContent = serverReady ? "Online / Pregătit" : "Nu e gata server încă.";
+}
+
+function copyOwnerLink() {
+  copyText(location.href.split("#")[0] + "#owner", "ownerInfo");
+}
+
 function copyIp() {
-  document.getElementById("ipMsg").textContent = "Nu e gata server încă.";
+  var el = document.getElementById("ipMsg");
+  if (!serverReady) {
+    el.textContent = "Nu e gata server încă.";
+    return;
+  }
+  copyText("play.laguna-smp.ro", "ipMsg");
 }
 
 function copyText(txt, id) {
@@ -270,37 +285,10 @@ function copyText(txt, id) {
   }
 }
 
-function makeStaff() {
-  var g = function (id) { return (document.getElementById(id).value || "").trim(); };
-  var info = document.getElementById("staffInfo");
-  if (!g("stNick") || !g("stDc") || !g("stExp") || !g("stFriend") || !g("stChat") || !g("stTicket")) {
-    info.textContent = "Completează toate cele 6 câmpuri.";
-    return;
-  }
-  var txt = [
-    "APLICAȚIE STAFF — LAGUNA SMP",
-    "1. Nick / Vârstă: " + g("stNick"),
-    "2. Discord / Ore: " + g("stDc"),
-    "3. Experiență & comenzi: " + g("stExp"),
-    "4. Prieten cu hack: " + g("stFriend"),
-    "5. Ceartă / spam pe chat: " + g("stChat"),
-    "6. Ticket rank lipsă: " + g("stTicket")
-  ].join("\n");
-  var pre = document.getElementById("staffOut");
-  pre.textContent = txt;
-  pre.style.display = "block";
-  copyText(txt, "staffInfo");
-}
-
-window.addEventListener("hashchange", function () {
-  if (currentUser && location.hash === "#staff") {
-    openPanel("pStaff");
-  }
-});
+window.addEventListener("hashchange", syncHash);
 
 loadSession();
 render();
 </script>
 </body>
 </html>
-  
