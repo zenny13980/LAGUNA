@@ -9,24 +9,32 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 14px;
+      padding: 10px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: radial-gradient(circle at top, #1e2952, #0b1020 65%);
       color: #eef2ff;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
     }
     main {
       width: 100%;
-      max-width: 900px;
+      max-width: 1040px;
+      margin: 0 auto;
       background: #121a33;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 28px;
-      padding: 28px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 30px;
+      padding: 26px 16px;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(2.4rem, 9vw, 4rem); }
-    .lead { margin: 0 0 22px; color: #cbd5e1; font-size: 1.15rem; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2.8rem, 11.5vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: #cbd5e1;
+      font-size: clamp(1.25rem, 4.8vw, 1.6rem);
+      line-height: 1.4;
+    }
 
     .pill-btn {
       display: flex;
@@ -34,243 +42,95 @@
       justify-content: space-between;
       gap: 16px;
       width: 100%;
-      min-height: 118px;
-      padding: 20px 24px;
+      min-height: 146px;
+      padding: 22px 22px;
       border-radius: 999px;
       background: #35384b;
-      border: 2.5px solid rgba(255, 255, 255, 0.5);
+      border: 3px solid rgba(255, 255, 255, 0.56);
       text-decoration: none;
       color: #fff;
       cursor: pointer;
       text-align: left;
       font-family: inherit;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
-    .pill-btn.rules-btn { background: #232a46; border-color: rgba(165, 180, 252, 0.55); }
-    .pill-btn.support-btn { background: #1d3547; border-color: rgba(125, 211, 252, 0.6); }
-    .pill-left { display: flex; align-items: center; gap: 16px; }
+    .pill-btn.rules-btn { background: #232a46; border-color: rgba(165, 180, 252, 0.65); }
+    .pill-btn.support-btn { background: #1d3547; border-color: rgba(125, 211, 252, 0.7); }
+    .pill-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .pill-badge {
-      width: 74px; height: 74px; border-radius: 20px;
+      width: 92px; height: 92px; border-radius: 26px;
       background: #0e1014; display: grid; place-items: center;
-      font-weight: 900; font-size: 2rem; flex-shrink: 0;
+      font-weight: 900; font-size: 2.7rem; flex-shrink: 0;
     }
-    .pill-title { display: block; font-size: clamp(1.7rem, 6.5vw, 2.5rem); font-weight: 900; }
-    .pill-sub { display: block; margin-top: 4px; font-size: 1.15rem; color: rgba(255,255,255,0.88); }
+    .pill-title {
+      display: block;
+      font-size: clamp(2.2rem, 8.8vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.02;
+    }
+    .pill-sub {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(1.25rem, 4.8vw, 1.8rem);
+      color: rgba(255,255,255,0.9);
+      line-height: 1.15;
+    }
     .pill-arrow {
-      width: 62px; height: 62px; border-radius: 50%;
-      background: rgba(255,255,255,0.18); display: grid; place-items: center;
-      font-size: 2.4rem; flex-shrink: 0;
+      width: 78px; height: 78px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); display: grid; place-items: center;
+      font-size: 3.3rem; line-height: 1; flex-shrink: 0;
     }
 
     .welcome-card {
-      margin-top: 10px;
-      padding: 28px 22px;
-      border-radius: 24px;
-      background: rgba(20, 19, 24, 0.94);
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      margin-top: 14px;
+      padding: 32px 22px;
+      border-radius: 28px;
+      background: rgba(20, 19, 24, 0.96);
+      border: 2.5px solid rgba(255, 255, 255, 0.16);
     }
-    .welcome-kicker { margin: 0 0 10px; font-size: 0.9rem; letter-spacing: 0.15em; color: #cbd5e1; }
+    .welcome-kicker {
+      margin: 0 0 12px;
+      font-size: clamp(1.05rem, 4vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #cbd5e1;
+    }
     .welcome-brand {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      font-size: clamp(2.2rem, 9.2vw, 3.6rem);
       font-weight: 900;
       letter-spacing: 0.08em;
       color: #e4e4e7;
     }
-    .welcome-text { margin: 0; font-size: 1.15rem; line-height: 1.6; color: #f4f4f5; }
+    .welcome-text {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 1.7rem);
+      line-height: 1.62;
+      color: #f4f4f5;
+    }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(5, 8, 18, 0.85);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+      position: fixed; inset: 0; background: rgba(5, 8, 18, 0.88);
+      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 660px; max-height: 85vh; overflow-y: auto;
-      background: #141b34; border: 2px solid rgba(255,255,255,0.22);
-      border-radius: 24px; padding: 24px 20px;
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      background: #141b34; border: 2.5px solid rgba(255,255,255,0.25);
+      border-radius: 28px; padding: 26px 20px;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-head h2 { margin: 0; font-size: 1.8rem; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-head h2 { margin: 0; font-size: clamp(1.9rem, 7vw, 2.5rem); }
     .close-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1);
-      color: #fff; font-size: 1.5rem; cursor: pointer;
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
+      color: #fff; font-size: 2rem; cursor: pointer;
     }
-    .rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .rules-list li {
-      background: rgba(11,16,32,0.75); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 14px 16px; line-height: 1.45;
+      background: rgba(11,16,32,0.78); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px; padding: 18px; font-size: 1.18rem; line-height: 1.5;
     }
-    .support-link-box {
-      display: grid;
-      gap: 12px;
-      background: rgba(11,16,32,0.75);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .support-url {
-      word-break: break-all;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1rem;
-      color: #7dd3fc;
-    }
-    .support-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .action-btn {
-      flex: 1 1 170px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 0;
-      background: #5865F2;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .action-btn.secondary {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-    .copy-msg {
-      min-height: 1.2em;
-      font-size: 0.95rem;
-      color: #93c5fd;
-    }
-    .modal-done {
-      margin-top: 16px; width: 100%; padding: 14px; border-radius: 14px;
-      border: 0; background: #5865F2; color: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>LAGUNA SITE</h1>
-    <p class="lead">Intră pe Discord, verifică regulile sau deschide meniul de support.</p>
-
-    <a class="pill-btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">
-      <span class="pill-left">
-        <span class="pill-badge">D</span>
-        <span>
-          <span class="pill-title">Discord</span>
-          <span class="pill-sub">Join the community</span>
-        </span>
-      </span>
-      <span class="pill-arrow">&rsaquo;</span>
-    </a>
-
-    <button id="openRulesBtn" class="pill-btn rules-btn" type="button">
-      <span class="pill-left">
-        <span class="pill-badge">!</span>
-        <span>
-          <span class="pill-title">Reguli</span>
-          <span class="pill-sub">Citește regulamentul</span>
-        </span>
-      </span>
-      <span class="pill-arrow">&rsaquo;</span>
-    </button>
-
-    <button id="openSupportBtn" class="pill-btn support-btn" type="button">
-      <span class="pill-left">
-        <span class="pill-badge">?</span>
-        <span>
-          <span class="pill-title">Support</span>
-          <span class="pill-sub">Link ajutor &amp; ticket</span>
-        </span>
-      </span>
-      <span class="pill-arrow">&rsaquo;</span>
-    </button>
-
-    <section class="welcome-card">
-      <p class="welcome-kicker">BUN VENIT LA</p>
-      <h2 class="welcome-brand">LAGUNA</h2>
-      <p class="welcome-text">
-        Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres!
-        Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top
-        din crate-uri custom, domină economia și urcă în top. Alătură-te azi!
-      </p>
-    </section>
-  </main>
-
-  <!-- Meniu Reguli -->
-  <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2>Regulament LAGUNA</h2>
-        <button id="closeRulesTop" class="close-btn" type="button">&times;</button>
-      </div>
-      <ul class="rules-list">
-        <li><strong>1. Fără hack-uri sau cheat-uri</strong><br>Orice mod/client care oferă avantaj duce la ban.</li>
-        <li><strong>2. Respect în chat și pe voice</strong><br>Fără jigniri grave, rasism, amenințări sau spam.</li>
-        <li><strong>3. Fără bug abuse sau duping</strong><br>Raportează bug-urile pe Discord la staff.</li>
-        <li><strong>4. Trade-uri corecte</strong><br>Fără scam la schimburi sau vânzări.</li>
-        <li><strong>5. Fără reclamă</strong><br>Nu promova alte servere fără acordul staff-ului.</li>
-      </ul>
-      <button id="closeRulesBottom" class="modal-done" type="button">Am înțeles</button>
-    </div>
-  </div>
-
-  <!-- Meniu Support -->
-  <div id="supportModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2>Support LAGUNA</h2>
-        <button id="closeSupportTop" class="close-btn" type="button">&times;</button>
-      </div>
-      <div class="support-link-box">
-        <div class="support-url" id="supportUrlText">https://discord.gg/thS4NR8SW</div>
-        <div class="support-actions">
-          <a class="action-btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener noreferrer">
-            Deschide Support
-          </a>
-          <button id="copySupportBtn" class="action-btn secondary" type="button">Copiază link</button>
-        </div>
-        <div id="copySupportMsg" class="copy-msg"></div>
-      </div>
-      <ul class="rules-list">
-        <li><strong>Cum primești ajutor</strong><br>Intră pe linkul de support, deschide un ticket și notează nickname-ul tău din joc.</li>
-        <li><strong>Probleme la donații / crate-uri</strong><br>Păstrează dovada plății sau captura de ecran pentru staff.</li>
-      </ul>
-      <button id="closeSupportBottom" class="modal-done" type="button">Închide</button>
-    </div>
-  </div>
-
-  <script>
-    const rulesModal = document.getElementById("rulesModal");
-    const supportModal = document.getElementById("supportModal");
-    const copyBtn = document.getElementById("copySupportBtn");
-    const copyMsg = document.getElementById("copySupportMsg");
-    const supportUrl = document.getElementById("supportUrlText").textContent.trim();
-
-    document.getElementById("openRulesBtn").onclick = () => rulesModal.classList.add("open");
-    document.getElementById("closeRulesTop").onclick = () => rulesModal.classList.remove("open");
-    document.getElementById("closeRulesBottom").onclick = () => rulesModal.classList.remove("open");
-    rulesModal.onclick = (e) => { if (e.target === rulesModal) rulesModal.classList.remove("open"); };
-
-    document.getElementById("openSupportBtn").onclick = () => {
-      copyMsg.textContent = "";
-      supportModal.classList.add("open");
-    };
-    document.getElementById("closeSupportTop").onclick = () => supportModal.classList.remove("open");
-    document.getElementById("closeSupportBottom").onclick = () => supportModal.classList.remove("open");
-    supportModal.onclick = (e) => { if (e.target === supportModal) supportModal.classList.remove("open"); };
-
-    copyBtn.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(supportUrl);
-        copyMsg.textContent = "Linkul de support a fost copiat.";
-      } catch {
-        copyMsg.textContent = "Copiază manual linkul de mai sus.";
-      }
-    };
-  </script>
-</body>
-</html>
-
+    .rules-list strong { font-size: 1.3rem
