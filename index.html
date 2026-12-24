@@ -42,9 +42,9 @@
       <button id="tabRegister" class="mode-btn" type="button" role="tab" aria-selected="false">Register</button>
     </div>
 
-    <input id="u" class="inp" placeholder="Nickname Minecraft">
-    <input id="p" class="inp" type="password" placeholder="Parolă (min 4)">
-    <input id="p2" class="inp" type="password" placeholder="Confirmă parola" style="display:none">
+    <input id="u" class="inp" autocomplete="username" placeholder="Nickname Minecraft">
+    <input id="p" class="inp" type="password" autocomplete="current-password" placeholder="Parolă (min 4)">
+    <input id="p2" class="inp" type="password" autocomplete="new-password" placeholder="Confirmă parola" style="display:none">
 
     <button id="submitAuth" class="btn gold" type="button" style="text-align:center">Intră în cont</button>
     <button id="guestBtn" class="btn" type="button" style="text-align:center">Continuă ca vizitator</button>
@@ -102,11 +102,47 @@
   <script>
     (function(){
       var RANKS=["Member","Willow","Infernal","Immortal","Helper","Moderator","Admin","Owner"];
+      var STORE_KEY="laguna_hub_persistent_v3";
+      var COOKIE_KEY="laguna_hub_user";
       var S={user:"",ip:"play.laguna-smp.ro",ranks:{},users:{}};
       var mode="login";
       var $=function(id){return document.getElementById(id);};
-      try{Object.assign(S,JSON.parse(sessionStorage.getItem("laguna_hub_v2")||"{}"));}catch(e){}
-      function save(){try{sessionStorage.setItem("laguna_hub_v2",JSON.stringify(S));}catch(e){}}
+
+      function readCookie(name){
+        var parts=document.cookie.split(";");
+        for(var i=0;i<parts.length;i++){
+          var p=parts[i].trim();
+          if(p.indexOf(name+"=")===0)return decodeURIComponent(p.slice(name.length+1));
+        }
+        return "";
+      }
+      function writeCookie(name,val,days){
+        var maxAge=days*86400;
+        document.cookie=name+"="+encodeURIComponent(val)+"; max-age="+maxAge+"; path=/; SameSite=Lax";
+      }
+      function loadSaved(){
+        try{
+          var raw=localStorage.getItem(STORE_KEY);
+          if(raw){
+            var d=JSON.parse(raw);
+            if(d&&typeof d==="object")S=Object.assign(S,d);
+          }
+        }catch(e){}
+        var cookieUser=readCookie(COOKIE_KEY);
+        if(!S.user&&cookieUser)S.user=cookieUser;
+      }
+      function save(){
+        try{
+          localStorage.setItem(STORE_KEY,JSON.stringify({
+            user:S.user,
+            ip:S.ip,
+            ranks:S.ranks,
+            users:S.users
+          }));
+        }catch(e){}
+        if(S.user)writeCookie(COOKIE_KEY,S.user,30);
+        else writeCookie(COOKIE_KEY,"",-1);
+      }
       function loadHash(){
         try{
           if(location.hash.indexOf("#ranks=")===0){
@@ -140,6 +176,7 @@
         $("tabRegister").setAttribute("aria-selected",String(isReg));
         $("authTitle").textContent=isReg?"Creează cont":"Intră în hub";
         $("p2").style.display=isReg?"block":"none";
+        $("p").autocomplete=isReg?"new-password":"current-password";
         $("submitAuth").textContent=isReg?"Înregistrează-te":"Intră în cont";
         $("aMsg").textContent="";
       }
@@ -160,7 +197,7 @@
         $("siteRanks").innerHTML=RANKS.map(function(r){
           return '<span class="pill '+(rk===r?"gold":"dark")+'">'+r+'</span>';
         }).join("");
-        $("rMsg").textContent="Rank citit din ranks.json / sincronizare.";
+        $("rMsg").textContent="Sesiune păstrată în browser.";
       }
       $("tabLogin").onclick=function(){setMode("login");};
       $("tabRegister").onclick=function(){setMode("register");};
@@ -171,7 +208,7 @@
         if(p.length<4){$("aMsg").textContent="Parola trebuie să aibă minim 4 caractere.";return;}
         if(mode==="register"){
           if(p!==p2){$("aMsg").textContent="Parolele nu coincid.";return;}
-          if(S.users[key]){$("aMsg").textContent="Există deja un cont cu acest nickname în sesiune.";return;}
+          if(S.users[key]){$("aMsg").textContent="Există deja un cont cu acest nickname.";return;}
           S.users[key]={nick:u,passHash:hashPass(p)};
           S.user=u;save();render();
           return;
@@ -197,6 +234,7 @@
           if(open)el.classList.add("open");
         };
       });
+      loadSaved();
       render();
       fetchRanksJson();
     })();
